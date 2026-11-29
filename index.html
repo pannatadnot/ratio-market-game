@@ -2,14 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#FFF6E5">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="ตลาดนัดอัตราส่วน">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icons/icon-192.png">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ตลาดนัดอัตราส่วน · เล่นออนไลน์</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -298,6 +291,18 @@ header .rb.on{display:flex}
 .rn{flex:1;font:700 22px Prompt,sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .rc{display:flex;align-items:center;gap:6px;font:700 24px Prompt,sans-serif}.rc .coin{width:30px;height:30px}
 .row2{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.cl .ow{position:absolute;right:.25cqw;top:.25cqw;max-width:94%;border-radius:1cqw;padding:0 .6cqw;font:700 .95cqw/1.5 Prompt,Sarabun,sans-serif;color:#fff;z-index:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:0 .1cqw .3cqw rgba(0,0,0,.35)}
+.cl .ow.free{background:rgba(255,255,255,.92);color:#4A5578;border:.12cqw solid #C9D3E0}
+.pn .ms.own{background:#E7F0FF}
+.sc .nm small.sub{display:block;font:500 1cqw Sarabun,sans-serif;color:#4A5578}
+.sc .nm{white-space:normal}
+.note{background:#FFF1BF;border:3px solid #E0B02F;border-radius:14px;padding:6px 14px;font:700 18px Sarabun,sans-serif}
+.pc{background:#fff;border:4px solid var(--dc);border-radius:18px;padding:12px 16px;display:flex;flex-direction:column;gap:8px}
+.pc .pr{font:700 26px Prompt,sans-serif}.pc .pr b{font-size:40px;color:var(--dc)}
+.pc .pf{font-size:19px;line-height:1.45;color:#1F2A44}
+.pc .pf.g{background:#E7F8EE;border-radius:12px;padding:6px 12px}
+.rw{flex-wrap:wrap}.rw .rs{width:100%;color:#4A5578;font-size:15px;padding-left:44px}
+.rules{background:#FFFCF5;border:3px solid #E8D9B8;border-radius:16px;padding:12px 18px;font-size:17px;line-height:1.6;max-width:720px;text-align:left}
 
 </style>
 </head>
@@ -330,6 +335,12 @@ const BD=DATA.cells,TK=DATA.tokens,TC=['#F28C1B','#2F6FDE','#1F9D68','#7048C8','
 const head=i=>TK[i].replace(/viewBox="[^"]*"/,'viewBox="45 12 110 110"');
 const DN={R:'อัตราส่วน',P:'ร้อยละ',E:'เหตุการณ์',M:'ท้าทายผสม',S:'เริ่มต้น'};
 const DC={S:'#1F9D68'};order.forEach(k=>DC[k]=decks[k].color);
+const BASE={R:40,P:60,M:80},BASEOV={9:60,15:80},RENTP=20,UPP=50,MAXLV=2,BUYT=25;
+const buyable=n=>{const c=BD[n-1];return c.deck!=='S'&&c.deck!=='E'};
+const baseOf=n=>BASEOV[n]||BASE[BD[n-1].deck];
+const priceAt=(n,lv)=>{let p=baseOf(n);for(let i=0;i<lv;i++)p+=p*UPP/100;return p};
+const rentOf=p=>p*RENTP/100;
+const PITCH={2:'แม่ค้าผลไม้อยากพักผ่อน เซ้งแผงให้คนที่จะดูแลส้มมะม่วงสด ๆ หน้าตลาดต่อ ลูกค้าแวะซื้อทุกวัน',3:'แผงเสื้อยืดกำลังขายดี ซื้อไว้แล้วรับค่าเช่าจากทุกคนที่แวะมาเลือกเสื้อ',4:'ร้านดอกไม้ช่อสวย ขายดีช่วงวันหยุดยาว เจ้าของใหม่รับค่าเช่าเต็ม ๆ',6:'ร้านไอศกรีมกลางแดดร้อน คนต่อแถวยาวทุกบ่าย ทำเลดีมาก',7:'ร้านน้ำปั่นเปิดใหม่ กำลังหาเจ้าของแผงตัวจริง มาร่วมลงทุนกันเถอะ',8:'ร้านหนังสือแหล่งรวมรางวัลของคนขยัน ซื้อแผงไว้เป็นนักลงทุนสายความรู้',9:'ท่าเรือขนส่ง ของทุกอย่างต้องผ่านที่นี่ก่อนเข้าตลาด ทำเลทองค่าเช่าสูง',10:'คิวเรือหางยาวชมตลาด นักท่องเที่ยวมาไม่ขาดสาย',11:'ร้านขนมปังกลิ่นหอมฟุ้ง ลูกค้าประจำเยอะ เจ้าของแผงได้ส่วนแบ่งแน่นอน',13:'ร้านผ้าไหมลายสวย ลูกค้านักท่องเที่ยวจ่ายหนัก ค่าเช่าคุ้มค่า',14:'แผงปลาสดจากท่าเรือ ตลาดเช้าขายดีทุกวัน',15:'ธนาคารตลาดนัด ใครถือสิทธิ์ช่องนี้เหมือนเป็นเจ้าของธนาคาร ทำเลพรีเมียม',16:'ร้านของเล่นหน้าตลาด เด็ก ๆ ชอบ ผู้ปกครองต้องจ่าย',17:'ร้านบราวนี่ถาดใหญ่ 25 ชิ้น ขายดีจนของหมดทุกวัน',18:'ร้านปุ๋ยบำรุงดิน เกษตรกรแวะซื้อทุกฤดู รายได้มั่นคง',20:'ร้านรองเท้าคู่ใหม่ ซื้อมาขายไป กำไรงาม ทำเลคนเดินแน่น',21:'ร้านเครื่องเขียนช่วงเปิดเทอม นักเรียนแห่ซื้อทั้งตลาด',22:'ร้านเครื่องคิดเลขวิเศษ ใครมาแวะก็ต้องกดเลข ทำเลโปรดของนักคณิตศาสตร์',23:'ศาลากลางตลาด ศูนย์กลางของงาน คนผ่านตลอดวัน ทำเลดีที่สุดแห่งหนึ่ง',24:'ร้านกระปุกออมสิน คนมาแวะเก็บเงิน ลงทุนแล้วเงินงอกเงย',25:'ร้านกาแฟนมสด คนแน่นทุกเช้า เจ้าของแผงรับค่าเช่าเพียบ',27:'ร้านผักสดตะกร้าเต็ม แม่บ้านมาซื้อประจำทุกวัน',28:'โรงเรียนใกล้ตลาด ผู้ปกครองรับส่งทุกเย็น ลูกค้าแน่นเสมอ'};
 const TM=120,MAXP=8,PREFIX='ratio-mkt-',ALPH='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',LET=['ก','ข','ค','ง'];
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const parseEff=v=>parseInt(String(v).replace('−','-'),10);
@@ -413,7 +424,7 @@ BD.forEach(c=>{
   const k=c.deck,cl=document.createElement('div');cl.className='cl';cl.id='c'+n;
   cl.style.cssText=`grid-column:${col};grid-row:${row};border-color:${DC[k]}`;
   const gm=c.gim==='coin'?'<span class="gm c">+20 เหรียญ</span>':'';
-  cl.innerHTML=`<div class="bn" style="background:${DC[k]}"><b style="color:${DC[k]}">${n}</b><span>${DN[k]}</span></div><div class="ar">${c.scene?scenes[c.scene]:''}${gm}<div class="tk"></div></div>`;
+  cl.innerHTML=`<div class="bn" style="background:${DC[k]}"><b style="color:${DC[k]}">${n}</b><span>${DN[k]}</span></div><div class="ar">${c.scene?scenes[c.scene]:''}${gm}${buyable(n)?`<span class="ow" id="o${n}"></span>`:''}<div class="tk"></div></div>`;
   bd.appendChild(cl);
 });
 const ct=document.createElement('div');ct.className='ct';ct.id='ct';ct.innerHTML='<div class="cbg" id="cbg"></div><div id="cp"></div>';bd.appendChild(ct);
@@ -429,6 +440,8 @@ try{me.id=localStorage.getItem('ratioPid')||'';me.name=localStorage.getItem('rat
 if(!me.id){me.id=Math.random().toString(36).slice(2,12);try{localStorage.setItem('ratioPid',me.id)}catch(e){}}
 const genCode=()=>Array.from({length:5},()=>ALPH[Math.floor(Math.random()*ALPH.length)]).join('');
 const nowH=()=>Date.now()+clockOff;
+const myCells=(s,pid)=>Object.keys(s.own).filter(n=>s.own[n].o===pid).map(Number);
+const assetsOf=(s,p)=>p.coins+myCells(s,p.id).reduce((a,n)=>a+priceAt(n,s.own[n].lv),0);
 const cleanName=s=>String(s||'').replace(/[<>]/g,'').trim().slice(0,14)||'ผู้เล่น';
 
 function showView(v){
@@ -439,7 +452,7 @@ function showView(v){
 function setMsg(t,bad){const e=$('#hmsg');e.textContent=t||'';e.className=bad?'bad':''}
 
 /* ---------- ฝั่งเจ้าของห้อง (เป็นผู้ตัดสินเกม) ---------- */
-function newLobby(){return{v:0,seq:0,land:0,phase:'lobby',players:[],cur:0,rounds:5,die:1,msgs:[],card:null,opts:null,qEnd:0,revEnd:0,res:null,now:0}}
+function newLobby(){return{own:{},note:'',buy:null,buyEnd:0,v:0,seq:0,land:0,phase:'lobby',players:[],cur:0,rounds:5,die:1,msgs:[],card:null,opts:null,qEnd:0,revEnd:0,res:null,now:0}}
 function freeCi(){const u=new Set(S.players.map(p=>p.ci));for(let i=0;i<MAXP;i++)if(!u.has(i))return i;return 0}
 function addPlayer(pid,name){
   const act=S.players.filter(p=>p.connected);
@@ -464,7 +477,7 @@ function hostCreate(code,restored){
     if(restored){
       S=restored;
       S.players.forEach(p=>p.connected=p.id===me.id);
-      if(!['lobby','over'].includes(S.phase)){S.phase='roll';S.card=null;S.opts=null;S.res=null}
+      if(!['lobby','over'].includes(S.phase)){S.phase='roll';S.card=null;S.opts=null;S.res=null;S.buy=null}
     }else{S=newLobby();addPlayer(me.id,me.name)}
     H={queue:{},ci:null,timers:[],qTimer:null};
     publish();setMsg('');
@@ -506,6 +519,7 @@ function hostDrop(c){
   if(S.cur===i){
     if(S.phase==='roll')advance(false);
     else if(S.phase==='question')resolve(-1);
+    else if(S.phase==='buy'&&S.buy&&!S.buy.done)passBuy();
     else publish();
   }else publish();
 }
@@ -516,17 +530,19 @@ function act(pid,m){
       if(isHost&&S.phase==='lobby'){
         S.rounds=[3,5,8,10].includes(+m.rounds)?+m.rounds:5;
         S.players.forEach(x=>{x.coins=100;x.pos=1;x.turns=0});
-        S.cur=0;S.msgs=[];S.card=null;S.res=null;S.phase='roll';H.queue={};publish();
+        S.cur=0;S.msgs=[];S.card=null;S.res=null;S.own={};S.note='';S.buy=null;S.phase='roll';H.queue={};publish();
       }break;
     case 'roll':if(mine&&S.phase==='roll')doRoll();break;
     case 'answer':if(mine&&S.phase==='question'&&Number.isInteger(m.i)&&m.i>=0&&m.i<4)resolve(m.i);break;
-    case 'skip':if((mine||isHost)&&S.phase==='reveal')advance(true);break;
+    case 'skip':if((mine||isHost)&&S.phase==='reveal')afterReveal();break;
+    case 'buy':if(mine&&S.phase==='buy'&&S.buy&&!S.buy.done)doBuy();break;
+    case 'pass':if(mine&&S.phase==='buy'&&S.buy&&!S.buy.done)passBuy();break;
     case 'end':if(isHost&&!['lobby','over'].includes(S.phase)){clearTimers();S.phase='over';S.card=null;publish()}break;
     case 'again':
       if(isHost&&S.phase==='over'){
         clearTimers();S.players=S.players.filter(x=>x.connected);
         S.players.forEach(x=>{x.coins=100;x.pos=1;x.turns=0});
-        S.phase='lobby';S.cur=0;S.card=null;S.res=null;S.msgs=[];publish();
+        S.phase='lobby';S.cur=0;S.card=null;S.res=null;S.msgs=[];S.own={};S.note='';S.buy=null;publish();
       }break;
   }
 }
@@ -542,7 +558,18 @@ function walk(k){
   publish();later(()=>walk(k-1),320);
 }
 function land(){
-  const t=S.players[S.cur],cell=BD[t.pos-1];
+  const t=S.players[S.cur],cell=BD[t.pos-1],n=t.pos;
+  S.note='';
+  const o=S.own[n];
+  if(buyable(n)&&o&&o.o!==t.id){
+    const ow=S.players.find(x=>x.id===o.o);
+    if(ow){
+      const pr=priceAt(n,o.lv),rent=rentOf(pr),pay=Math.min(t.coins,rent);
+      t.coins-=pay;ow.coins+=pay;
+      S.note='จ่ายค่าเช่าแผง'+cell.title+' ให้ '+ow.name+' '+pay+' เหรียญ (ร้อยละ '+RENTP+' ของ '+pr+' = '+rent+')'+(pay<rent?' เหรียญไม่พอ จ่ายเท่าที่มี':'');
+      S.msgs.push(S.note);
+    }
+  }
   S.phase='cell';S.land++;publish();
   if(cell.deck==='S')later(()=>advance(true),2800);
   else later(draw,1900);
@@ -568,10 +595,37 @@ function resolve(i){
   S.phase='reveal';
   const wait=Math.min(14000,6000+2500*c.steps.length);
   S.revEnd=Date.now()+wait;publish();
-  later(()=>advance(true),wait);
+  later(afterReveal,wait);
+}
+function afterReveal(){
+  clearTimers();
+  const t=S.players[S.cur],n=t.pos;
+  if(buyable(n)){
+    const o=S.own[n];let price=null,kind=null;
+    if(!o){price=priceAt(n,0);kind='new'}
+    else if(o.o!==t.id&&o.lv<MAXLV){price=priceAt(n,o.lv+1);kind='take'}
+    if(price!=null&&t.coins>=price){
+      S.phase='buy';S.card=null;S.opts=null;
+      S.buy={n,price,kind,from:o?o.o:null,cur:o?priceAt(n,o.lv):null,lv:o?o.lv+1:0,rent:rentOf(price),done:false};
+      S.buyEnd=Date.now()+BUYT*1000;publish();
+      later(passBuy,BUYT*1000+300);return;
+    }
+  }
+  advance(true);
+}
+function passBuy(){S.buy=null;advance(true)}
+function doBuy(){
+  clearTimers();
+  const t=S.players[S.cur],b=S.buy;
+  if(!b||t.coins<b.price){passBuy();return}
+  t.coins-=b.price;
+  if(b.from){const f=S.players.find(x=>x.id===b.from);if(f)f.coins+=b.price}
+  S.own[b.n]={o:t.id,lv:b.lv};
+  b.done=true;b.seq=++S.seq;
+  publish();later(()=>{S.buy=null;advance(true)},3500);
 }
 function advance(count){
-  clearTimers();
+  clearTimers();S.buy=null;S.note='';
   const n=S.players.length;
   if(count)S.players[S.cur].turns++;
   const act=S.players.filter(p=>p.connected);
@@ -646,6 +700,7 @@ function renderLobby(){
   $('#lplayers').innerHTML=S.players.map(p=>`<div class="lp" style="border-color:${TC[p.ci]}"><span class="av2" style="background:${TC[p.ci]}">${head(p.ci)}</span><span class="ln">${esc(p.name)}${p.id===me.id?' (คุณ)':''}</span><small>${CN[p.ci]}${p.id===S.players[0].id?' · เจ้าของห้อง':''}</small></div>`).join('');
   const host=role==='host';
   $('#lctl').innerHTML=host?`<label class="rl">จำนวนรอบ (ทุกคนได้เล่นเท่ากัน)</label><div class="rr">${[3,5,8,10].map(n=>`<button class="rd ${n===S.rounds?'on':''}" data-r="${n}">${n} รอบ</button>`).join('')}</div><button class="big go" id="gostart">เริ่มเกม (${S.players.length} คน)</button><div class="sm2">ให้เพื่อนเปิดเกมนี้บนเครื่องตัวเอง แล้วกด "เข้าร่วมห้อง" ใส่รหัสด้านบน</div>`:`<div class="wait">รอเจ้าของห้องเริ่มเกม…</div>`;
+  $('#lctl').insertAdjacentHTML('beforeend',`<div class="rules"><b>กติกาซื้อแผง</b><br>หลังตอบการ์ดเสร็จ ถ้าช่องที่ยืนอยู่เป็นแผงร้านค้า ซื้อได้ด้วยเหรียญ (ร้านเล็ก 40 · ร้านกลาง 60 · ร้านใหญ่ 80)<br>เพื่อนมาตกช่องของคุณ ต้องจ่ายค่าเช่า <b>ร้อยละ ${RENTP}</b> ของราคาแผง<br>ซื้อต่อแผงของคนอื่นได้ ในราคาเพิ่มอีก <b>ร้อยละ ${UPP}</b> (ซื้อต่อได้ 2 ครั้ง) เงินเข้ากระเป๋าเจ้าของเดิม<br>ผู้ชนะ = เหรียญ + มูลค่าแผงที่ถือ มากที่สุด</div>`);
 }
 function renderBoard(){
   const n=S.players.length,t=S.players[S.cur],col=TC[t.ci],cell=BD[t.pos-1],k=cell.deck,mine=t.id===me.id,ph=S.phase;
@@ -673,15 +728,25 @@ function renderBoard(){
     if(ph==='cell')h+=`<div class="ms">${k==='S'?'เริ่มตาถัดไปอัตโนมัติ…':'กำลังจั่วการ์ด'+DN[k]+'…'}</div>`;
     else h+=`<div class="ms">${ph==='question'?esc(t.name)+' กำลังตอบการ์ด':'ดูเฉลยและผลคะแนน'}</div>`;
   }
+  if(buyable(t.pos)&&(ph==='cell'||ph==='question'||ph==='reveal'||ph==='buy')){
+    const o=S.own[t.pos],ow=o&&S.players.find(x=>x.id===o.o);
+    h+=`<div class="ms own">${o&&ow?(o.o===t.id?'แผงนี้เป็นของคุณ':'แผงของ '+esc(ow.name)+' · ค่าเช่า '+rentOf(priceAt(t.pos,o.lv))+' เหรียญ'):'แผงว่าง · ราคา '+baseOf(t.pos)+' เหรียญ'}</div>`;
+  }
   if(S.msgs.length&&ph!=='roll')h+=`<div class="ms">${S.msgs.map(esc).join('<br>')}</div>`;
   const pop=S.land!==lastLand&&ph==='cell';if(ph==='cell')lastLand=S.land;
   const mid=`<div class="pn mid">${loc}<div class="c2 ${pop?'land':''}" style="border-color:${DC[k]}">${h}</div></div>`;
-  const mx=Math.max(...S.players.map(x=>x.coins));
-  const right=`<div class="pn rt"><h3>คะแนนเหรียญ</h3>${S.players.map(x=>`<div class="sc ${x.id===t.id?'cur':''} ${x.connected?'':'off'}"><span class="dt" style="background:${TC[x.ci]}">${head(x.ci)}</span><span class="nm">${esc(x.name)}${x.id===me.id?' (คุณ)':''}${x.coins===mx&&mx>100?' · นำ':''}${x.connected?'':' · ออฟไลน์'}</span><span class="cn2">${x.coins}</span></div>`).join('')}<div class="row" style="margin-top:auto">${role==='host'?'<button class="bt l" style="font-size:1.1cqw" data-act="end">จบเกมตอนนี้</button>':''}</div></div>`;
+  const mx=Math.max(...S.players.map(x=>assetsOf(S,x)));
+  const right=`<div class="pn rt"><h3>คะแนนเหรียญ</h3>${S.players.map(x=>`<div class="sc ${x.id===t.id?'cur':''} ${x.connected?'':'off'}"><span class="dt" style="background:${TC[x.ci]}">${head(x.ci)}</span><span class="nm">${esc(x.name)}${x.id===me.id?' (คุณ)':''}${assetsOf(S,x)===mx&&mx>100?' · นำ':''}${x.connected?'':' · ออฟไลน์'}<small class="sub">แผง ${myCells(S,x.id).length} · ทรัพย์สิน ${assetsOf(S,x)}</small></span><span class="cn2">${x.coins}</span></div>`).join('')}<div class="row" style="margin-top:auto">${role==='host'?'<button class="bt l" style="font-size:1.1cqw" data-act="end">จบเกมตอนนี้</button>':''}</div></div>`;
   $('#cp').innerHTML=left+mid+right;
   if(ph==='rolling'){
     if(!rollIv){sfx.roll();rollIv=setInterval(()=>{const d=$('#die');if(d)d.innerHTML=pips(1+Math.floor(Math.random()*6))},80)}
   }else if(rollIv){clearInterval(rollIv);rollIv=null}
+  BD.forEach(c=>{
+    if(!buyable(c.n))return;
+    const e=$('#o'+c.n),cl=$('#c'+c.n),o=S.own[c.n],ow=o&&S.players.find(x=>x.id===o.o);
+    if(ow){e.className='ow';e.style.background=TC[ow.ci];e.textContent=ow.name.slice(0,6)+' ฿'+priceAt(c.n,o.lv);cl.style.boxShadow='inset 0 0 0 .35cqw '+TC[ow.ci]}
+    else{e.className='ow free';e.style.background='';e.textContent='ว่าง ฿'+baseOf(c.n);cl.style.boxShadow=''}
+  });
   document.querySelectorAll('.cl').forEach(c=>{c.classList.toggle('here',c.id==='c'+t.pos);c.querySelector('.tk').innerHTML=''});
   const cnt={};S.players.forEach(x=>cnt[x.pos]=(cnt[x.pos]||0)+1);
   S.players.forEach(x=>{document.querySelector('#c'+x.pos+' .tk').insertAdjacentHTML('beforeend',`<span class="pw ${x.id===t.id?'cur':''}" style="--c:${TC[x.ci]}"><span class="cv">${TK[x.ci]}</span><b>${x.ci+1}</b></span>`)});
@@ -696,6 +761,7 @@ let qKey='',confirmed=false;
 function fmtT(s){return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
 function renderQ(){
   const el=$('#qv');
+  if(S.phase==='buy'&&S.buy){renderBuy();return}
   if(!(S.phase==='question'||S.phase==='reveal')||S.card==null){el.classList.remove('on');qKey='';document.body.style.overflow=S.phase==='over'?'hidden':'';return}
   const c=list[S.card],d=decks[c.deck],t=S.players[S.cur],mine=t.id===me.id,rev=S.phase==='reveal',res=S.res;
   const key=S.card+':'+S.cur+':'+S.players[S.cur].turns+':'+S.land;
@@ -721,7 +787,7 @@ function renderQ(){
     rv=`<div class="rv ${res.ok?'ok':'bad'}"><div class="bn2"><span class="bt1">${title}</span><span class="bt2">${esc(t.name)} ${dtxt}</span></div><div class="ra"><small>${c.deck==='E'?'ผลที่ได้':'คำตอบ'}</small><b>${c.ans}</b></div><div class="sh">วิธีคิด</div>${steps}<div class="nx"><span id="rvt"></span>${mine||role==='host'?'<button class="cfm sk" id="skp">ไปต่อ</button>':''}</div></div>`;
   }
   const fxNew=rev&&res.seq!==lastFx;
-  el.innerHTML=`<div class="qc ${rev?(res.ok?'ok':'bad'):''} ${fxNew?'fx':''}" style="--dc:${d.color};--dl:${d.light}"><div class="qh"><div class="pill" style="background:${d.color}">${d.name}</div><div class="num">${c.no}/${c.total}</div><div class="who2" style="background:${TC[t.ci]}">${esc(t.name)}${mine?' (คุณ)':''}</div><div class="sp"></div>${reward}</div>${rev?'':`<div class="tbar"><i id="tfill"></i><b id="tnum"></b></div>`}<div class="qbody"><div class="qa"><div class="art3" style="border-color:${d.color}">${scenes[c.scene]}</div><div class="ttl2" style="color:${d.color}">${c.title}</div><div class="txt2">${c.text}</div></div><div class="qr">${rev?rv:`<div class="opts">${opts}</div>${foot}`}${rev?`<div class="opts opr">${opts}</div>`:''}</div></div></div>`;
+  el.innerHTML=`<div class="qc ${rev?(res.ok?'ok':'bad'):''} ${fxNew?'fx':''}" style="--dc:${d.color};--dl:${d.light}"><div class="qh"><div class="pill" style="background:${d.color}">${d.name}</div><div class="num">${c.no}/${c.total}</div><div class="who2" style="background:${TC[t.ci]}">${esc(t.name)}${mine?' (คุณ)':''}</div><div class="sp"></div>${reward}</div>${S.note?`<div class="note">${esc(S.note)}</div>`:''}${rev?'':`<div class="tbar"><i id="tfill"></i><b id="tnum"></b></div>`}<div class="qbody"><div class="qa"><div class="art3" style="border-color:${d.color}">${scenes[c.scene]}</div><div class="ttl2" style="color:${d.color}">${c.title}</div><div class="txt2">${c.text}</div></div><div class="qr">${rev?rv:`<div class="opts">${opts}</div>${foot}`}${rev?`<div class="opts opr">${opts}</div>`:''}</div></div></div>`;
   el.classList.add('on');document.body.style.overflow='hidden';
   if(fxNew){
     lastFx=res.seq;
@@ -735,6 +801,8 @@ $('#qv').onclick=e=>{
   if(o&&!o.disabled&&S&&S.phase==='question'){sel=+o.dataset.i;renderQ();return}
   if(e.target.closest('#cfm')&&!e.target.closest('#cfm').disabled&&sel!=null&&!confirmed){confirmed=true;send({t:'answer',i:sel});renderQ();return}
   if(e.target.closest('#skp'))send({t:'skip'});
+  if(e.target.closest('#buy')&&!e.target.closest('#buy').disabled)send({t:'buy'});
+  if(e.target.closest('#pass'))send({t:'pass'});
 };
 let lastTick=-1;
 function tickT(){
@@ -744,6 +812,9 @@ function tickT(){
     const n=$('#tnum'),f=$('#tfill');
     if(n){n.textContent=fmtT(left);f.style.width=Math.min(100,left/TM*100)+'%';f.parentNode.classList.toggle('warn',left<=10)}
     if(left<=5&&left>0&&left!==lastTick){lastTick=left;const t=S.players[S.cur];if(t&&t.id===me.id)sfx.tick()}
+  }else if(S.phase==='buy'&&S.buy&&!S.buy.done){
+    const left=Math.max(0,Math.ceil((S.buyEnd-nowH())/1000)),n=$('#tnum'),f=$('#tfill');
+    if(n){n.textContent=fmtT(left);f.style.width=Math.min(100,left/BUYT*100)+'%';f.parentNode.classList.toggle('warn',left<=8)}
   }else if(S.phase==='reveal'){
     const left=Math.max(0,Math.ceil((S.revEnd-nowH())/1000)),r=$('#rvt');
     if(r)r.textContent='เล่นต่ออัตโนมัติใน '+left+' วินาที';
@@ -751,14 +822,36 @@ function tickT(){
 }
 setInterval(tickT,250);
 
+let lastBuyFx=-1;
+function renderBuy(){
+  const el=$('#qv'),b=S.buy,t=S.players[S.cur],mine=t.id===me.id,cell=BD[b.n-1],dc=DC[cell.deck];
+  const from=b.from&&S.players.find(x=>x.id===b.from);
+  const art=`<div class="art3" style="border-color:${dc}">${scenes[cell.scene]}</div><div class="ttl2" style="color:${dc}">${b.kind==='take'?'ซื้อต่อ':'ซื้อ'}แผง${cell.title}</div>`;
+  let right='';
+  if(b.done){
+    right=`<div class="rv ok"><div class="bn2"><span class="bt1">ซื้อสำเร็จ!</span><span class="bt2">${esc(t.name)} −${b.price} เหรียญ</span></div><div class="ra"><small>เจ้าของแผงคนใหม่</small><b>${esc(t.name)}</b></div><div class="st"><span>เมื่อเพื่อนมาตกช่องนี้ ต้องจ่ายค่าเช่า ${b.rent} เหรียญ ให้ ${esc(t.name)}</span></div>${b.lv>=MAXLV?'<div class="st"><span>แผงนี้ซื้อต่อไม่ได้อีกแล้ว</span></div>':'<div class="st"><span>ถ้ามีคนซื้อต่อ ต้องจ่าย '+priceAt(b.n,b.lv+1)+' เหรียญ</span></div>'}</div>`;
+  }else{
+    const inc=b.cur!=null?b.price-b.cur:0;
+    const calc=b.kind==='take'
+      ?`<div class="pr">ราคาซื้อต่อ <b>${b.price}</b> เหรียญ</div><div class="pf">ราคาปัจจุบัน ${b.cur} เพิ่มอีกร้อยละ ${UPP}<br>${b.cur} × ${UPP}/100 = ${inc}<br>${b.cur} + ${inc} = ${b.price}</div><div class="pf">เงินที่จ่ายจะเข้ากระเป๋าของ ${esc(from?from.name:'เจ้าของเดิม')}</div>`
+      :`<div class="pr">ราคาแผง <b>${b.price}</b> เหรียญ</div><div class="pf">จ่ายให้ตลาดนัด ซื้อแล้วเป็นเจ้าของทันที</div>`;
+    right=`<div class="pc">${calc}<div class="pf g">ค่าเช่าที่เพื่อนจ่ายเมื่อมาตกช่องนี้<br>ร้อยละ ${RENTP} ของ ${b.price} = <b>${b.rent}</b> เหรียญ</div>${b.lv<MAXLV?`<div class="pf">ถ้ามีคนซื้อต่อ ต้องจ่าย ${priceAt(b.n,b.lv+1)} เหรียญ (เพิ่มร้อยละ ${UPP})</div>`:'<div class="pf">ซื้อครั้งนี้เป็นครั้งสุดท้าย คนอื่นซื้อต่อไม่ได้อีก</div>'}<div class="pf">เหรียญของ ${esc(t.name)}: ${t.coins} → ${t.coins-b.price}</div></div>`+(mine?`<div class="row2"><button class="cfm" id="buy">ซื้อแผงนี้ (−${b.price} เหรียญ)</button><button class="cfm l" id="pass">ไม่ซื้อ</button></div>`:`<div class="wt">${esc(t.name)} กำลังตัดสินใจว่าจะซื้อหรือไม่…</div>`);
+  }
+  const sub=b.kind==='take'?`${esc(from?from.name:'เจ้าของเดิม')} ยอมขายต่อ แต่ขอราคาเพิ่มร้อยละ ${UPP}`:(PITCH[b.n]||'');
+  el.innerHTML=`<div class="qc" style="--dc:${dc}"><div class="qh"><div class="pill" style="background:${dc}">${b.kind==='take'?'ซื้อต่อแผง':'ซื้อแผงใหม่'}</div><div class="who2" style="background:${TC[t.ci]}">${esc(t.name)}${mine?' (คุณ)':''}</div><div class="sp"></div><div class="cn">${coin}<span>${t.coins}</span></div></div>${b.done?'':`<div class="tbar"><i id="tfill"></i><b id="tnum"></b></div>`}<div class="qbody"><div class="qa">${art}<div class="txt2">${sub}</div></div><div class="qr">${right}</div></div></div>`;
+  el.classList.add('on');document.body.style.overflow='hidden';
+  if(b.done&&b.seq!==lastBuyFx){lastBuyFx=b.seq;sfx.ok();confetti(50)}
+  tickT();
+}
+
 /* ---------- สรุปผล ---------- */
 let overShown=false;
 function renderOver(){
   const g=$('#gv');
   if(S.phase!=='over'){g.classList.remove('on');overShown=false;return}
-  const rk=S.players.slice().sort((a,b)=>b.coins-a.coins);
-  const top=rk[0].coins;
-  g.innerHTML=`<div class="gc"><h2>จบเกม! ผู้ชนะคือ</h2><div class="winner">${rk.filter(p=>p.coins===top).map(p=>`<span style="color:${TC[p.ci]}">${esc(p.name)}</span>`).join(' และ ')}</div><div class="rk">${rk.map((p,i)=>`<div class="rw ${p.id===me.id?'me':''}"><b>${i+1}</b><span class="dt2" style="background:${TC[p.ci]}">${head(p.ci)}</span><span class="rn">${esc(p.name)}${p.id===me.id?' (คุณ)':''}</span><span class="rc">${coin}${p.coins}</span></div>`).join('')}</div><div class="row2">${role==='host'?'<button class="cfm" id="again">เล่นอีกครั้ง (กลับห้องรอ)</button>':'<div class="wt">รอเจ้าของห้องเริ่มเกมใหม่…</div>'}<button class="cfm l" id="bye">ออกจากห้อง</button></div></div>`;
+  const rk=S.players.slice().sort((a,b)=>assetsOf(S,b)-assetsOf(S,a));
+  const top=assetsOf(S,rk[0]);
+  g.innerHTML=`<div class="gc"><h2>จบเกม! ผู้ชนะคือ</h2><div class="winner">${rk.filter(p=>assetsOf(S,p)===top).map(p=>`<span style="color:${TC[p.ci]}">${esc(p.name)}</span>`).join(' และ ')}</div><div class="rk">${rk.map((p,i)=>`<div class="rw ${p.id===me.id?'me':''}"><b>${i+1}</b><span class="dt2" style="background:${TC[p.ci]}">${head(p.ci)}</span><span class="rn">${esc(p.name)}${p.id===me.id?' (คุณ)':''}</span><span class="rc">${coin}${assetsOf(S,p)}</span><small class="rs">เหรียญ ${p.coins} · แผง ${myCells(S,p.id).length}</small></div>`).join('')}</div><div class="row2">${role==='host'?'<button class="cfm" id="again">เล่นอีกครั้ง (กลับห้องรอ)</button>':'<div class="wt">รอเจ้าของห้องเริ่มเกมใหม่…</div>'}<button class="cfm l" id="bye">ออกจากห้อง</button></div></div>`;
   g.classList.add('on');$('#qv').classList.remove('on');
   if(!overShown){overShown=true;sfx.win();confetti(120)}
 }
@@ -817,9 +910,6 @@ if(hm)$('#cd').value=hm[1].toUpperCase();
 refreshHome();showView('hv');
 window.addEventListener('beforeunload',()=>{if(role==='host')saveHost()});
 
-</script>
-<script>
-if('serviceWorker' in navigator&&location.protocol.startsWith('http')){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}
 </script>
 </body>
 </html>
