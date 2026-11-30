@@ -11,4 +11,4 @@
 3. Source เลือก Deploy from a branch
 4. Branch เลือก `main` และ folder `/ (root)` แล้ว Save
 
-ไฟล์เว็บ: `index.html`, `manifest.webmanifest`, `sw.js` และไอคอนใน `icons/`
+ไฟล์เว็บ: `index.html`, `manifest.webmanifest`, `sw.js` และไอคอน `icon-192.png`, `icon-512.png`, `maskable-512.png`, `apple-touch-icon.png` (อยู่ที่รากของ repo)

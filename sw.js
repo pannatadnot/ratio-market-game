@@ -1,4 +1,4 @@
-const V='ratio-mkt-v9';
+const V='ratio-mkt-v12';
 const SHELL=['./','index.html','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png'];
 const OK=h=>h===self.location.host||['unpkg.com','fonts.googleapis.com','fonts.gstatic.com'].includes(h);
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()))});
