@@ -497,6 +497,8 @@ const BD=DATA.cells,TK=DATA.tokens,TC=['#F28C1B','#2F6FDE','#1F9D68','#7048C8','
 const KN=7;
 const tch=(msg,cls='')=>`<div class="tch ${cls}"><span class="tav">${head(KN)}</span><div class="tbub"><b>ครูน็อต</b>${msg}</div></div>`;
 const head=i=>TK[i].replace(/viewBox="[^"]*"/,'viewBox="45 12 110 110"');
+/* แสดงตัวละครตกแต่งหน้าแรก: เติมรายการลง #hchars (เดิมมี container แต่ไม่มีการ render) */
+(()=>{const el=document.getElementById('hchars');if(el&&!el.children.length){el.innerHTML=TK.slice(0,7).map((svg,i)=>`<span style="--d:${i*0.16}s">${svg}</span>`).join('')}})();
 const DN={R:'อัตราส่วน',P:'ร้อยละ',E:'เหตุการณ์',M:'ท้าทายผสม',S:'เริ่มต้น'};
 const DC={S:'#1F9D68'};order.forEach(k=>DC[k]=decks[k].color);
 const START=200,BASE={R:20,P:40,M:60},BASEOV={9:40,15:60},RENTP=20,UPP=50,MAXLV=2,BUYT=25;
