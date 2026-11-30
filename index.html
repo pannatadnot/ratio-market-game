@@ -497,8 +497,6 @@ const BD=DATA.cells,TK=DATA.tokens,TC=['#F28C1B','#2F6FDE','#1F9D68','#7048C8','
 const KN=7;
 const tch=(msg,cls='')=>`<div class="tch ${cls}"><span class="tav">${head(KN)}</span><div class="tbub"><b>ครูน็อต</b>${msg}</div></div>`;
 const head=i=>TK[i].replace(/viewBox="[^"]*"/,'viewBox="45 12 110 110"');
-/* แสดงตัวละครตกแต่งหน้าแรก: เติมรายการลง #hchars (เดิมมี container แต่ไม่มีการ render) */
-(()=>{const el=document.getElementById('hchars');if(el&&!el.children.length){el.innerHTML=TK.slice(0,7).map((svg,i)=>`<span style="--d:${i*0.16}s">${svg}</span>`).join('')}})();
 const DN={R:'อัตราส่วน',P:'ร้อยละ',E:'เหตุการณ์',M:'ท้าทายผสม',S:'เริ่มต้น'};
 const DC={S:'#1F9D68'};order.forEach(k=>DC[k]=decks[k].color);
 const START=200,BASE={R:20,P:40,M:60},BASEOV={9:40,15:60},RENTP=20,UPP=50,MAXLV=2,BUYT=25;
@@ -1000,3 +998,253 @@ function fmtT(s){return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
 function renderQ(){
   const el=$('#qv');
   if(S.phase==='buy'&&S.buy){renderBuy();return}
+  if(!(S.phase==='question'||S.phase==='reveal')||S.card==null){el.classList.remove('on');qKey='';document.body.style.overflow=S.phase==='over'?'hidden':'';return}
+  const c=list[S.card],d=decks[c.deck],t=S.players[S.cur],mine=t.id===me.id,rev=S.phase==='reveal',res=S.res;
+  const key=S.card+':'+S.cur+':'+S.players[S.cur].turns+':'+S.land;
+  if(key!==qKey){qKey=key;sel=null;confirmed=false}
+  const reward=c.deck==='E'?`<div class="pill" style="background:${d.color}">${c.chip}</div>`:`<div class="cn">${coin}<span>+${c.coins}</span></div>`;
+  const opts=S.opts.map((o,i)=>{
+    let cls='op';
+    if(rev){cls+=i===res.correct?' good':(i===res.pick?' bad':' dim')}
+    else if(sel===i)cls+=' sel';
+    const mark=rev?(i===res.correct?'✓':(i===res.pick?'✗':LET[i])):LET[i];
+    return `<button class="${cls}" data-i="${i}" ${rev||!mine||confirmed?'disabled':''}><b>${mark}</b><span>${esc(o)}</span></button>`;
+  }).join('');
+  let foot='';
+  if(!rev){
+    foot=mine?`<button class="cfm" id="cfm" ${sel==null||confirmed?'disabled':''}>${confirmed?'ส่งคำตอบแล้ว…':'ยืนยันคำตอบ'}</button>`:`<div class="wt">${esc(t.name)} กำลังคิดคำตอบ…</div>`;
+  }
+  let rv='';
+  if(rev){
+    const dl=res.delta;
+    const dtxt=dl>0?'+'+dl+' เหรียญ':dl<0?'−'+Math.abs(dl)+' เหรียญ':'ไม่ได้เหรียญ';
+    const title=res.timeout?'หมดเวลา!':res.ok?'ถูกต้อง!':'ยังไม่ถูกต้อง';
+    const steps=c.steps.map((s,i)=>`<div class="st"><i style="background:${d.color}">${i+1}</i><span>${s}</span></div>`).join('');
+    rv=`<div class="rv ${res.ok?'ok':'bad'}"><div class="bn2"><span class="bt1">${title}</span><span class="bt2">${esc(t.name)} ${dtxt}</span></div><div class="ra"><small>${c.deck==='E'?'ผลที่ได้':'คำตอบ'}</small><b>${c.ans}</b></div>${tch(res.ok?'เก่งมาก! มาดูวิธีคิดด้วยกันนะ':res.timeout?'หมดเวลาแล้ว ไม่เป็นไร มาดูวิธีคิดด้วยกัน':'ไม่เป็นไรนะ ผิดเป็นครู! มาดูวิธีคิดด้วยกัน',res.ok?'ok':'bad')}${steps}<div class="nx"><span id="rvt"></span>${mine||role==='host'?'<button class="cfm sk" id="skp">ไปต่อ</button>':''}</div></div>`;
+  }
+  const fxNew=rev&&res.seq!==lastFx;
+  el.innerHTML=`<div class="qc ${rev?(res.ok?'ok':'bad'):''} ${fxNew?'fx':''}" style="--dc:${d.color};--dl:${d.light}"><div class="qh"><div class="pill" style="background:${d.color}">${d.name}</div><div class="num">${c.no}/${c.total}</div><div class="who2" style="background:${TC[t.ci]}">${esc(t.name)}${mine?' (คุณ)':''}</div><div class="sp"></div>${reward}</div>${S.note?`<div class="note">${esc(S.note)}</div>`:''}${rev?'':`<div class="tbar"><i id="tfill"></i><b id="tnum"></b></div>`}<div class="qbody"><div class="qa"><div class="art3" style="border-color:${d.color}">${scenes[c.scene]}</div><div class="ttl2" style="color:${d.color}">${c.title}</div><div class="txt2">${c.text}</div></div><div class="qr">${rev?rv:`<div class="opts">${opts}</div>${foot}`}${rev?`<div class="opts opr">${opts}</div>`:''}</div></div></div>`;
+  el.classList.add('on');document.body.style.overflow='hidden';
+  if(fxNew){
+    lastFx=res.seq;
+    if(res.ok){sfx.ok();confetti(80)}else sfx.bad();
+  }
+  tickT();
+}
+$('#qv').onclick=e=>{
+  unlock();
+  const o=e.target.closest('.op');
+  if(o&&!o.disabled&&S&&S.phase==='question'){sel=+o.dataset.i;renderQ();return}
+  if(e.target.closest('#cfm')&&!e.target.closest('#cfm').disabled&&sel!=null&&!confirmed){confirmed=true;send({t:'answer',i:sel});renderQ();return}
+  if(e.target.closest('#skp'))send({t:'skip'});
+  if(e.target.closest('#buy')&&!e.target.closest('#buy').disabled)send({t:'buy'});
+  if(e.target.closest('#pass'))send({t:'pass'});
+};
+let lastTick=-1;
+function tickT(){
+  if(!S)return;
+  if(S.phase!=='lobby')updClock();
+  if(S.phase==='ready'){
+    const l=Math.max(1,Math.ceil((S.readyEnd-nowH())/1000)),n=$('#rdn');
+    if(n&&n.textContent!=l){n.textContent=l;n.classList.remove('pp');void n.offsetWidth;n.classList.add('pp');sfx.tick()}
+    return;
+  }
+  if(S.phase==='question'){
+    const left=Math.max(0,Math.ceil((S.qEnd-nowH())/1000));
+    const n=$('#tnum'),f=$('#tfill');
+    if(n){n.textContent=fmtT(left);f.style.width=Math.min(100,left/TM*100)+'%';f.parentNode.classList.toggle('warn',left<=10)}
+    if(left<=5&&left>0&&left!==lastTick){lastTick=left;const t=S.players[S.cur];if(t&&t.id===me.id)sfx.tick()}
+  }else if(S.phase==='buy'&&S.buy&&!S.buy.done){
+    const left=Math.max(0,Math.ceil((S.buyEnd-nowH())/1000)),n=$('#tnum'),f=$('#tfill');
+    if(n){n.textContent=fmtT(left);f.style.width=Math.min(100,left/BUYT*100)+'%';f.parentNode.classList.toggle('warn',left<=8)}
+  }else if(S.phase==='reveal'){
+    const left=Math.max(0,Math.ceil((S.revEnd-nowH())/1000)),r=$('#rvt');
+    if(r)r.textContent='เล่นต่ออัตโนมัติใน '+left+' วินาที';
+  }
+}
+setInterval(tickT,250);
+
+let lastBuyFx=-1;
+function renderBuy(){
+  const el=$('#qv'),b=S.buy,t=S.players[S.cur],mine=t.id===me.id,cell=BD[b.n-1],dc=DC[cell.deck];
+  const from=b.from&&S.players.find(x=>x.id===b.from);
+  const art=`<div class="art3" style="border-color:${dc}">${scenes[cell.scene]}</div><div class="ttl2" style="color:${dc}">${b.kind==='take'?'ซื้อต่อ':'ซื้อ'}แผง${cell.title}</div>`;
+  let right='';
+  if(b.done){
+    right=`<div class="rv ok"><div class="bn2"><span class="bt1">ซื้อสำเร็จ!</span><span class="bt2">${esc(t.name)} −${b.price} เหรียญ</span></div><div class="ra"><small>เจ้าของแผงคนใหม่</small><b>${esc(t.name)}</b></div><div class="st"><span>เมื่อเพื่อนมาตกช่องนี้ ต้องจ่ายค่าเช่า ${b.rent} เหรียญ ให้ ${esc(t.name)}</span></div>${b.lv>=MAXLV?'<div class="st"><span>แผงนี้ซื้อต่อไม่ได้อีกแล้ว</span></div>':'<div class="st"><span>ถ้ามีคนซื้อต่อ ต้องจ่าย '+priceAt(b.n,b.lv+1)+' เหรียญ</span></div>'}</div>`;
+  }else{
+    const inc=b.cur!=null?b.price-b.cur:0;
+    const calc=b.kind==='take'
+      ?`<div class="pr">ราคาซื้อต่อ <b>${b.price}</b> เหรียญ</div><div class="pf">ราคาปัจจุบัน ${b.cur} เพิ่มอีกร้อยละ ${UPP}<br>${b.cur} × ${UPP}/100 = ${inc}<br>${b.cur} + ${inc} = ${b.price}</div><div class="pf">เงินที่จ่ายจะเข้ากระเป๋าของ ${esc(from?from.name:'เจ้าของเดิม')}</div>`
+      :`<div class="pr">ราคาแผง <b>${b.price}</b> เหรียญ</div><div class="pf">จ่ายให้ตลาดนัด ซื้อแล้วเป็นเจ้าของทันที</div>`;
+    right=`<div class="pc">${tch(b.kind==='take'?'ซื้อต่อต้องจ่ายเพิ่มร้อยละ '+UPP+' ลองคิดดูว่าคุ้มไหม':'ลองคิดดู ค่าเช่าคือร้อยละ '+RENTP+' ของราคาแผง')}${calc}<div class="pf g">ค่าเช่าที่เพื่อนจ่ายเมื่อมาตกช่องนี้<br>ร้อยละ ${RENTP} ของ ${b.price} = <b>${b.rent}</b> เหรียญ</div>${b.lv<MAXLV?`<div class="pf">ถ้ามีคนซื้อต่อ ต้องจ่าย ${priceAt(b.n,b.lv+1)} เหรียญ (เพิ่มร้อยละ ${UPP})</div>`:'<div class="pf">ซื้อครั้งนี้เป็นครั้งสุดท้าย คนอื่นซื้อต่อไม่ได้อีก</div>'}<div class="pf">เหรียญของ ${esc(t.name)}: ${t.coins} → ${t.coins-b.price}</div></div>`+(mine?`<div class="row2"><button class="cfm" id="buy">ซื้อแผงนี้ (−${b.price} เหรียญ)</button><button class="cfm l" id="pass">ไม่ซื้อ</button></div>`:`<div class="wt">${esc(t.name)} กำลังตัดสินใจว่าจะซื้อหรือไม่…</div>`);
+  }
+  const sub=b.kind==='take'?`${esc(from?from.name:'เจ้าของเดิม')} ยอมขายต่อ แต่ขอราคาเพิ่มร้อยละ ${UPP}`:(PITCH[b.n]||'');
+  el.innerHTML=`<div class="qc" style="--dc:${dc}"><div class="qh"><div class="pill" style="background:${dc}">${b.kind==='take'?'ซื้อต่อแผง':'ซื้อแผงใหม่'}</div><div class="who2" style="background:${TC[t.ci]}">${esc(t.name)}${mine?' (คุณ)':''}</div><div class="sp"></div><div class="cn">${coin}<span>${t.coins}</span></div></div>${b.done?'':`<div class="tbar"><i id="tfill"></i><b id="tnum"></b></div>`}<div class="qbody"><div class="qa">${art}<div class="txt2">${sub}</div></div><div class="qr">${right}</div></div></div>`;
+  el.classList.add('on');document.body.style.overflow='hidden';
+  if(b.done&&b.seq!==lastBuyFx){lastBuyFx=b.seq;sfx.ok();confetti(50)}
+  tickT();
+}
+
+/* ---------- สรุปผล ---------- */
+let overShown=false;
+const pct=(a,b)=>b?Math.round(a/b*100):0;
+function lineChart(){
+  const H2=S.hist,W=640,Hh=240,pl=44,pr=14,pt=14,pb=26,n=H2.length;
+  if(n<2)return '<div class="nodata">เล่นน้อยเกินไปสำหรับสร้างกราฟ</div>';
+  const mx=Math.max(...H2.flat(),START+20),mn=Math.min(...H2.flat(),0);
+  const X=i=>pl+(W-pl-pr)*i/(n-1),Y=v=>pt+(Hh-pt-pb)*(1-(v-mn)/(mx-mn||1));
+  let g='';
+  for(let k=0;k<=4;k++){const v=mn+(mx-mn)*k/4;g+=`<line x1="${pl}" x2="${W-pr}" y1="${Y(v)}" y2="${Y(v)}" stroke="#E8D9B8"/><text x="${pl-6}" y="${Y(v)+4}" text-anchor="end" font-size="12" fill="#4A5578">${Math.round(v)}</text>`}
+  g+=`<text x="${(pl+W-pr)/2}" y="${Hh-4}" text-anchor="middle" font-size="12" fill="#4A5578">ลำดับตาที่เล่น →</text>`;
+  const lines=S.players.map((p,pi)=>{
+    const pts=H2.map((r,i)=>X(i)+','+Y(r[pi]??START)).join(' '),ly=Y(H2[n-1][pi]??START);
+    return `<polyline points="${pts}" fill="none" stroke="${TC[p.ci]}" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${X(n-1)}" cy="${ly}" r="5" fill="${TC[p.ci]}" stroke="#fff" stroke-width="2"/>`}).join('');
+  return `<svg viewBox="0 0 ${W} ${Hh}" class="chs" role="img" aria-label="กราฟทรัพย์สินของผู้เล่นตลอดเกม">${g}${lines}</svg>`;
+}
+function legend(){return `<div class="lg">${S.players.map(p=>`<span><i style="background:${TC[p.ci]}"></i>${esc(p.name)}</span>`).join('')}</div>`}
+function stackBars(rk){
+  const mx=Math.max(...rk.map(p=>assetsOf(S,p)),1);
+  return rk.map(p=>{const a=assetsOf(S,p),c=p.coins,st=a-c;
+    return `<div class="sb"><span class="sbn">${esc(p.name)}</span><div class="sbt"><i class="c1" style="width:${c/mx*100}%;background:${TC[p.ci]}"></i><i class="c2s" style="width:${st/mx*100}%;border-color:${TC[p.ci]};color:${TC[p.ci]}"></i></div><b>${a}</b><small>เหรียญ ${c} + แผง ${st}</small></div>`}).join('')+`<div class="lg"><span><i style="background:#1F2A44"></i>เหรียญในกระเป๋า</span><span><i class="hat"></i>มูลค่าแผงที่ถือ</span></div>`;
+}
+function skillRoom(){
+  return SKO.map(k=>{
+    let n=0,ok=0;S.players.forEach(p=>{const a=(p.st&&p.st.a[k])||[0,0];n+=a[0];ok+=a[1]});
+    const q=pct(ok,n);
+    return `<div class="sk"><span>${SKN[k]}</span><div class="skb"><i style="width:${n?q:0}%"></i></div><b>${n?q+'%':'—'}</b><small>${ok}/${n} ข้อ</small></div>`}).join('');
+}
+function analyze(p,rk){
+  const st=p.st||newSt(),tot=st.n,ok=Object.values(st.a).reduce((a,v)=>a+v[1],0),acc=pct(ok,tot),avg=tot?Math.round(st.tm/tot):0;
+  const sks=SKO.filter(k=>st.a[k]&&st.a[k][0]>0).map(k=>({k,n:st.a[k][0],ok:st.a[k][1],q:pct(st.a[k][1],st.a[k][0])}));
+  const sorted=sks.slice().sort((a,b)=>b.q-a.q||b.n-a.n);
+  const best=sorted[0],worst=sorted.length>1?sorted[sorted.length-1]:null;
+  const props=st.bg+st.tk,net=st.rin-st.rout;
+  let ty,em,ds;
+  if(!tot){ty='ผู้เล่นหน้าใหม่';em='🌱';ds='ยังไม่ได้ตอบการ์ดเลย รอบหน้าลองลุยดูนะ'}
+  else if(acc>=85&&props>=2){ty='เจ้าพ่อตลาดนัด';em='👑';ds='ตอบแม่นและลงทุนแผงเก่ง ทั้งคิดเลขและบริหารเหรียญไปพร้อมกัน'}
+  else if(acc>=80){ty='นักคิดแม่นยำ';em='🎯';ds='ตอบถูกเกือบทุกข้อ เป็นฐานที่ดีมาก เหลือเพียงใช้เหรียญให้คุ้ม'}
+  else if(props>=3&&acc<70){ty='นักลงทุนใจกล้า';em='🏪';ds='ชอบซื้อแผงมาก ลงทุนกล้า แต่คำตอบยังพลาดบ้าง'}
+  else if(net>=20){ty='เจ้าของค่าเช่า';em='💰';ds='แผงของคุณเก็บค่าเช่าได้ดี เลือกทำเลได้เก่ง'}
+  else if(avg&&avg<=25&&acc<60){ty='สายเร็วใจร้อน';em='⚡';ds='ตอบไวมาก แต่ความเร็วทำให้พลาดบ่อย ลองอ่านโจทย์อีกรอบก่อนกดยืนยัน'}
+  else if(avg>=60&&acc>=60){ty='นักคิดใจเย็น';em='🧘';ds='คิดละเอียดและมักได้คำตอบที่ถูก ถ้าฝึกให้เร็วขึ้นจะยิ่งเก่ง'}
+  else{ty='นักสำรวจตลาดนัด';em='🧭';ds='กำลังเรียนรู้กติกาและโจทย์ ทุกการ์ดคือการฝึกที่ดี'}
+  const pos=rk.indexOf(p)+1;
+  const notes=[];
+  if(best&&best.n>=1)notes.push(`<li class="g"><b>จุดแข็ง:</b> ${SKN[best.k]} ถูก ${best.ok}/${best.n} ข้อ (${best.q}%)${st.bs>=3?` · ตอบถูกติดกันสูงสุด ${st.bs} ข้อ`:''}</li>`);
+  if(worst&&worst.q<best.q)notes.push(`<li class="w"><b>ควรฝึกเพิ่ม:</b> ${SKN[worst.k]} ถูก ${worst.ok}/${worst.n} ข้อ (${worst.q}%)<br><span>เคล็ดลับ: ${SKT[worst.k]}</span></li>`);
+  else if(sks.length&&acc<100&&best)notes.push(`<li class="w"><b>ควรฝึกเพิ่ม:</b> ทบทวนข้อที่พลาดใน${SKN[best.k]}<br><span>เคล็ดลับ: ${SKT[best.k]}</span></li>`);
+  if(st.to)notes.push(`<li class="w"><b>หมดเวลา ${st.to} ข้อ:</b> ถ้าไม่มั่นใจให้เลือกคำตอบที่ตัดตัวเลือกผิดได้ก่อน</li>`);
+  notes.push(`<li class="s"><b>กลยุทธ์ตลาดนัด:</b> ${props?`ซื้อ/ซื้อต่อ ${props} แผง`:'ยังไม่ซื้อแผงเลย'} · รับค่าเช่า ${st.rin} · จ่ายค่าเช่า ${st.rout}${net>0?' (ได้เปรียบ +'+net+')':net<0?' (เสียเปรียบ '+net+')':''}</li>`);
+  const bars=SKO.map(k=>{const a=st.a[k];return `<div class="sk"><span>${SKN[k]}</span><div class="skb"><i style="width:${a&&a[0]?pct(a[1],a[0]):0}%;background:${TC[p.ci]}"></i></div><b>${a&&a[0]?pct(a[1],a[0])+'%':'—'}</b></div>`}).join('');
+  return `<div class="an ${p.id===me.id?'me':''}" style="--c:${TC[p.ci]}"><div class="anh"><span class="dt2" style="background:${TC[p.ci]}">${head(p.ci)}</span><div><b>${esc(p.name)}${p.id===me.id?' (คุณ)':''}</b><span class="ty">${em} ${ty}</span></div><span class="pos">#${pos}</span></div><p class="ds">${ds}</p><div class="kp"><span><b>${acc}%</b>ตอบถูก (${ok}/${tot})</span><span><b>${avg}s</b>เวลาเฉลี่ย/ข้อ</span><span><b>${st.bs}</b>ถูกติดกัน</span><span><b>${props}</b>แผงที่ซื้อ</span></div>${bars}<ul class="nt">${notes.join('')}</ul></div>`;
+}
+function roomInsight(rk){
+  const out=[];
+  const rows=SKO.map(k=>{let n=0,ok=0;S.players.forEach(p=>{const a=(p.st&&p.st.a[k])||[0,0];n+=a[0];ok+=a[1]});return{k,n,q:pct(ok,n)}}).filter(r=>r.n>=2);
+  if(rows.length){rows.sort((a,b)=>b.q-a.q);out.push(`ทั้งห้องเก่งที่สุดเรื่อง <b>${SKN[rows[0].k]}</b> (${rows[0].q}%)`);
+    if(rows.length>1&&rows[rows.length-1].q<rows[0].q)out.push(`หัวข้อที่ควรทบทวนร่วมกันคือ <b>${SKN[rows[rows.length-1].k]}</b> (${rows[rows.length-1].q}%) — ${SKT[rows[rows.length-1].k]}`)}
+  const withN=S.players.filter(p=>p.st&&p.st.n>0);
+  if(withN.length>1){const f=withN.slice().sort((a,b)=>a.st.tm/a.st.n-b.st.tm/b.st.n)[0];out.push(`ตอบเร็วที่สุด: <b>${esc(f.name)}</b> (เฉลี่ย ${Math.round(f.st.tm/f.st.n)} วินาที/ข้อ)`)}
+  const r=S.players.slice().sort((a,b)=>(b.st?b.st.rin:0)-(a.st?a.st.rin:0))[0];
+  if(r&&r.st&&r.st.rin>0)out.push(`เก็บค่าเช่าได้มากที่สุด: <b>${esc(r.name)}</b> (${r.st.rin} เหรียญ)`);
+  const b=S.players.slice().sort((a,b)=>((b.st?b.st.bs:0)-(a.st?a.st.bs:0)))[0];
+  if(b&&b.st&&b.st.bs>=3)out.push(`ตอบถูกติดกันยาวที่สุด: <b>${esc(b.name)}</b> (${b.st.bs} ข้อ)`);
+  out.push(`เล่นครบคนละ ${Math.max(...S.players.map(p=>p.turns))} ตา`);
+  return out.map(x=>`<li>${x}</li>`).join('');
+}
+function renderOver(){
+  const g=$('#gv');
+  if(S.phase!=='over'){g.classList.remove('on');overShown=false;return}
+  const rk=S.players.slice().sort((a,b)=>assetsOf(S,b)-assetsOf(S,a));
+  const top=assetsOf(S,rk[0]);
+  const keep=g.firstElementChild&&overShown?g.scrollTop:0;
+  g.innerHTML=`<div class="gc wide"><h2>จบเกม! ผู้ชนะคือ</h2><div class="winner">${rk.filter(p=>assetsOf(S,p)===top).map(p=>`<span style="color:${TC[p.ci]}">${esc(p.name)}</span>`).join(' และ ')}</div>${tch('จบเกมแล้ว ยินดีด้วยกับ '+rk.filter(p=>assetsOf(S,p)===top).map(p=>esc(p.name)).join(' และ ')+'! ทุกคนเก่งมาก ลองดูผลสรุปด้านล่างนะ','ok')}<div class="rk">${rk.map((p,i)=>`<div class="rw ${p.id===me.id?'me':''}"><b>${i+1}</b><span class="dt2" style="background:${TC[p.ci]}">${head(p.ci)}</span><span class="rn">${esc(p.name)}${p.id===me.id?' (คุณ)':''}</span><span class="rc">${coin}${assetsOf(S,p)}</span><small class="rs">เหรียญ ${p.coins} · แผง ${myCells(S,p.id).length} · เล่น ${p.turns} ตา</small></div>`).join('')}</div>
+  <div class="sec"><h3>📈 ทรัพย์สินตลอดเกม</h3>${lineChart()}${legend()}</div>
+  <div class="grid2"><div class="sec"><h3>🏆 ทรัพย์สินรวม</h3>${stackBars(rk)}</div><div class="sec"><h3>🧮 ความแม่นของทั้งห้อง แยกตามเนื้อหา</h3>${skillRoom()}</div></div>
+  <div class="sec"><h3>🔍 วิเคราะห์ผู้เล่นแต่ละคน</h3><div class="ang">${rk.map(p=>analyze(p,rk)).join('')}</div></div>
+  <div class="sec"><h3>💡 ครูน็อตสรุปให้ทั้งห้อง</h3>${tch('ครูน็อตสังเกตการเล่นของพวกเรามาให้แล้ว')}<ul class="ri">${roomInsight(rk)}</ul></div>
+  <div class="row2">${role==='host'?'<button class="cfm" id="again">เล่นอีกครั้ง (กลับห้องรอ)</button>':'<div class="wt">รอเจ้าของห้องเริ่มเกมใหม่…</div>'}<button class="cfm l" id="bye">ออกจากห้อง</button></div></div>`;
+  g.classList.add('on');$('#qv').classList.remove('on');
+  if(!overShown){overShown=true;g.scrollTop=0;sfx.win();confetti(120)}else g.scrollTop=keep;
+}
+$('#gv').onclick=e=>{
+  if(e.target.closest('#again'))send({t:'again'});
+  if(e.target.closest('#bye'))leave();
+};
+
+/* ---------- หน้าแรก / ห้องรอ ---------- */
+function refreshHome(){
+  $('#nm').value=me.name;
+  let r=null;try{r=JSON.parse(localStorage.getItem('ratioHost')||'null')}catch(e){}
+  const rb=$('#resume');
+  if(r&&r.code&&r.s&&Date.now()-r.s.now<6*3600e3){rb.hidden=false;rb.textContent='กลับเข้าห้องที่สร้างไว้ ('+r.code+')';rb.dataset.code=r.code}
+  else rb.hidden=true;
+}
+function needName(){
+  const n=$('#nm').value.trim();
+  if(!n){setMsg('กรุณาใส่ชื่อของคุณก่อน',1);$('#nm').focus();return null}
+  me.name=cleanName(n);try{localStorage.setItem('ratioName',me.name)}catch(e){}
+  return me.name;
+}
+$('#mk').onclick=()=>{unlock();if(!needName())return;hostCreate(genCode())};
+$('#resume').onclick=()=>{
+  unlock();if(!needName())return;
+  let r=null;try{r=JSON.parse(localStorage.getItem('ratioHost'))}catch(e){}
+  if(r)hostCreate(r.code,r.s);
+};
+function doJoin(){
+  unlock();if(!needName())return;
+  const c=$('#cd').value.trim().toUpperCase().replace(/[^A-Z0-9]/g,'');
+  if(c.length!==5){setMsg('รหัสห้องมี 5 ตัวอักษร',1);$('#cd').focus();return}
+  clientJoin(c);
+}
+$('#jn').onclick=doJoin;
+$('#cd').addEventListener('keydown',e=>{if(e.key==='Enter')doJoin()});
+$('#cd').addEventListener('input',e=>{e.target.value=e.target.value.toUpperCase()});
+$('#lv').onclick=e=>{
+  unlock();
+  const r=e.target.closest('.rd');
+  if(r&&role==='host'){S.minutes=+r.dataset.m;publish();return}
+  const cb=e.target.closest('.chb');if(cb&&!cb.disabled){send({t:'char',ci:+cb.dataset.ci});return}
+  if(e.target.closest('#gostart'))send({t:'start',minutes:S.minutes});
+  if(e.target.closest('#cpc'))copy(roomCode,'คัดลอกรหัสแล้ว');
+  if(e.target.closest('#cpl'))copy(location.href.split('#')[0]+'#j='+roomCode,'คัดลอกลิงก์แล้ว');
+};
+function copy(t,msg){try{navigator.clipboard.writeText(t).then(()=>toast(msg),()=>toast(t))}catch(e){toast(t)}}
+$('#leave').onclick=()=>{if(confirm(role==='host'?'ออกจากห้อง? ห้องจะถูกปิดสำหรับทุกคน':'ออกจากห้อง?'))leave()};
+$('#mute').onclick=()=>{unlock();muted=!muted;try{localStorage.setItem('ratioMute',muted?'1':'0')}catch(e){};$('#mute').textContent=muted?'เสียง: ปิด':'เสียง: เปิด'};
+$('#mute').textContent=muted?'เสียง: ปิด':'เสียง: เปิด';
+document.addEventListener('keydown',e=>{
+  if(e.key===' '&&S&&role&&!$('#bv').hidden&&S.phase==='roll'&&S.players[S.cur].id===me.id&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();send({t:'roll'})}
+});
+$('#hchars').innerHTML=[0,1,2,7,3,4,5].map((k,i)=>`<span class="${k===7?'tn':''}" style="--d:${i*.35}s">${TK[k]}</span>`).join('');
+const hm=location.hash.match(/j=([A-Za-z0-9]{5})/);
+if(hm)$('#cd').value=hm[1].toUpperCase();
+refreshHome();showView('hv');
+window.addEventListener('beforeunload',()=>{if(role==='host')saveHost()});
+if('serviceWorker' in navigator&&location.protocol.startsWith('http')){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}
+
+/* ---------- คู่มือการเล่น ---------- */
+const GUIDE=[
+['🚪','เตรียมห้อง',`เจ้าของห้องกด "สร้างห้องใหม่" แล้วส่งรหัส 5 ตัวให้เพื่อน เพื่อนใส่รหัสในช่อง "รหัสห้อง" แล้วกดเข้าร่วม เล่นได้สูงสุด ${MAXP} คน ทุกคนเลือกตัวละครของตัวเองได้ เจ้าของห้องเลือกเวลาเล่น 15–50 นาที แล้วกดเริ่มเกม`],
+['🎲','ถึงตาใคร คนนั้นทอยลูกเต๋า','กดปุ่มทอยลูกเต๋า (หรือกด Space) แล้วตัวละครจะเดินตามแต้มบนกระดาน ผ่านช่องเริ่มต้นรับ +20 เหรียญ'],
+['🃏','ตอบการ์ดโจทย์',`หยุดที่ช่องไหนจะได้การ์ดของช่องนั้น หลังนับถอยหลัง 3 วินาที การ์ดจะเปิด ให้เลือกคำตอบ ก ข ค ง แล้วกด "ยืนยันคำตอบ" ภายใน ${TM/60} นาที ตอบถูกได้เหรียญ ส่วนการ์ดเหตุการณ์อาจได้หรือเสียเหรียญตามโจทย์ ระบบเฉลยและแสดงวิธีคิดให้ทุกคนดู`],
+['🏪','ซื้อแผงร้านค้า',`ถ้าช่องที่หยุดเป็นแผงว่าง ซื้อได้ด้วยเหรียญ (ร้านเล็ก ${BASE.R} · กลาง ${BASE.P} · ใหญ่ ${BASE.M}) ทุกคนเริ่มเกมด้วย ${START} เหรียญ เพื่อนที่มาตกช่องของคุณต้องจ่ายค่าเช่า ร้อยละ ${RENTP} ของราคาแผง ใครอยากได้แผงที่มีเจ้าของแล้ว ซื้อต่อได้ในราคาเพิ่มอีกร้อยละ ${UPP} (ซื้อต่อได้ 2 ครั้ง) เงินเข้ากระเป๋าเจ้าของเดิม`],
+['⏱','หมดเวลา',"เมื่อครบเวลา ระบบจะต่อเวลาให้ทุกคนได้เล่นจำนวนตาเท่ากัน และแจ้งก่อนถึงตาสุดท้าย"],
+['🏆','ใครชนะ','คนที่มี เหรียญ + มูลค่าแผงที่ถืออยู่ มากที่สุด เมื่อจบเกมจะมีกราฟคะแนนและสรุปจุดแข็งจุดอ่อนของผู้เล่นแต่ละคน']
+];
+function showGuide(on){
+  const g=$('#hw');
+  if(on){
+    g.innerHTML=`<div class="hwc"><div class="gh"><span class="gfull">${TK[KN]}</span><div class="gb2"><h2>📖 คู่มือการเล่น</h2><div class="tbub big"><b>ครูน็อต</b>สวัสดีครับ! ครูน็อตจะพาเล่นเกมนี้ทีละขั้นนะ</div></div></div><div class="hws">${GUIDE.map((x,i)=>`<div class="hs2"><i>${x[0]}</i><div><b>${i+1}. ${x[1]}</b><p>${x[2]}</p></div></div>`).join('')}</div><button class="cfm" id="hwx">เข้าใจแล้ว</button></div>`;
+    g.classList.add('on');
+  }else g.classList.remove('on');
+}
+$('#gd').onclick=()=>showGuide(true);
+$('#hw').onclick=e=>{if(e.target.id==='hw'||e.target.closest('#hwx'))showGuide(false)};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')showGuide(false)});
+
+</script>
+</body>
+</html>
