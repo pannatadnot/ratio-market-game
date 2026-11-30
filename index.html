@@ -288,15 +288,6 @@ header .rb.on{display:flex}
 @keyframes fall{to{transform:translateY(110vh) rotate(var(--r))}}
 @media (prefers-reduced-motion:reduce){.cf{display:none}.qc.fx{animation:none}}
 .gc{background:#FFFCF5;border:8px solid #F4B400;border-radius:28px;width:min(640px,100%);padding:22px;text-align:center;margin:auto}
-.gc h2{margin:0;font:700 28px Prompt,sans-serif}
-.winner{font:700 clamp(36px,7vw,60px)/1.2 Prompt,sans-serif;margin:6px 0 14px}
-.rk{display:flex;flex-direction:column;gap:8px;text-align:left}
-.rw{display:flex;align-items:center;gap:12px;background:#fff;border:3px solid #E8D9B8;border-radius:16px;padding:6px 14px}
-.rw.me{border-color:#1F2A44;background:#FFF1BF}
-.rw>b{font:700 26px Prompt,sans-serif;width:30px}
-.dt2{width:44px;height:44px;border-radius:50%;overflow:hidden;flex:none}.dt2 svg{width:100%;height:100%;display:block}
-.rn{flex:1;font:700 22px Prompt,sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.rc{display:flex;align-items:center;gap:6px;font:700 24px Prompt,sans-serif}.rc .coin{width:30px;height:30px}
 .row2{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:16px}
 .cl .ow{position:absolute;right:.25cqw;top:.25cqw;max-width:94%;border-radius:1cqw;padding:0 .6cqw;font:700 .95cqw/1.5 Prompt,Sarabun,sans-serif;color:#fff;z-index:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:0 .1cqw .3cqw rgba(0,0,0,.35)}
 .cl .ow.free{background:rgba(255,255,255,.92);color:#4A5578;border:.12cqw solid #C9D3E0}
@@ -308,7 +299,6 @@ header .rb.on{display:flex}
 .pc .pr{font:700 26px Prompt,sans-serif}.pc .pr b{font-size:40px;color:var(--dc)}
 .pc .pf{font-size:19px;line-height:1.45;color:#1F2A44}
 .pc .pf.g{background:#E7F8EE;border-radius:12px;padding:6px 12px}
-.rw{flex-wrap:wrap}.rw .rs{width:100%;color:#4A5578;font-size:15px;padding-left:44px}
 .rules{background:#FFFCF5;border:3px solid #E8D9B8;border-radius:16px;padding:12px 18px;font-size:17px;line-height:1.6;max-width:720px;text-align:left}
 
 /* ===== v3 ===== */
@@ -366,30 +356,67 @@ header .rb.on{display:flex}
 .chb .chh{width:60px;height:60px;border-radius:50%;overflow:hidden;background:var(--c)}.chb .chh svg{width:100%;height:100%;display:block}
 .chb b{font:700 15px Prompt,sans-serif}.chb small{font-size:12px;color:#4A5578}
 /* สรุปผล */
-.gc.wide{width:min(980px,100%);text-align:left}.gc.wide h2,.gc.wide .winner{text-align:center}
-.sec{margin-top:18px;background:#fff;border:3px solid #E8D9B8;border-radius:20px;padding:14px 16px}.sec h3{margin:0 0 10px;font:700 21px Prompt,sans-serif}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.grid2 .sec{margin-top:18px}
-@media (max-width:760px){.grid2{grid-template-columns:1fr}}
-.chs{width:100%;height:auto;display:block}
-.lg{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:8px;font-size:15px}.lg span{display:flex;align-items:center;gap:6px}.lg i{width:14px;height:14px;border-radius:4px;display:inline-block}.lg i.hat{background:repeating-linear-gradient(45deg,#fff,#fff 3px,#1F2A44 3px,#1F2A44 5px);border:2px solid #1F2A44}
-.sb{display:grid;grid-template-columns:76px 1fr 42px;gap:2px 8px;align-items:center;margin-bottom:8px}.sbn{font:600 15px Sarabun,sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.sbt{display:flex;height:22px;background:#F3EBD8;border-radius:11px;overflow:hidden}.sbt i{display:block;height:100%}.sbt .c2s{background:repeating-linear-gradient(45deg,#fff,#fff 4px,currentColor 4px,currentColor 6px);border:2px solid;box-sizing:border-box;border-radius:0 11px 11px 0}
-.sb b{font:700 17px Prompt,sans-serif;text-align:right}.sb small{grid-column:2/4;color:#4A5578;font-size:13px}
-.sk{display:grid;grid-template-columns:150px 1fr 46px;gap:8px;align-items:center;margin-bottom:6px;font-size:15px}.sk small{display:none}
-.grid2 .sk{grid-template-columns:120px 1fr 44px}.grid2 .sk small{display:block;grid-column:2/4;margin-top:-4px;color:#4A5578;font-size:12px}
-.skb{height:14px;background:#F3EBD8;border-radius:7px;overflow:hidden}.skb i{display:block;height:100%;background:#2F6FDE;border-radius:7px}.sk b{font:700 15px Prompt,sans-serif;text-align:right}
-.ang{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px}
-.an{border:3px solid var(--c);border-radius:18px;padding:12px 14px;background:#FFFEFA}.an.me{box-shadow:0 0 0 3px #F4B400}
-.anh{display:flex;align-items:center;gap:10px}.anh>div{flex:1;display:flex;flex-direction:column;min-width:0}.anh b{font:700 19px Prompt,sans-serif}.ty{font:600 16px Sarabun,sans-serif;color:var(--c)}.pos{font:800 26px Prompt,sans-serif;color:var(--c)}
-.an .dt2{width:48px;height:48px;border-radius:50%;overflow:hidden;flex:none}.an .dt2 svg{width:100%;height:100%;display:block}
-.ds{margin:8px 0;font-size:16px;line-height:1.5}
-.kp{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:8px}.kp span{background:#F6F0E0;border-radius:12px;padding:4px 2px;text-align:center;font-size:11.5px;line-height:1.25;color:#4A5578}.kp b{display:block;font:700 18px Prompt,sans-serif;color:#1F2A44}
-.an .sk{grid-template-columns:118px 1fr 40px;font-size:14px}
-.nt{margin:8px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px;font-size:15px;line-height:1.5}
-.nt li{border-radius:12px;padding:6px 10px}.nt .g{background:#E4F7EC}.nt .w{background:#FFF1E0}.nt .s{background:#EAF2FF}.nt li span{color:#4A5578;font-size:14px}
-.ri{margin:0;padding-left:22px;line-height:1.8;font-size:17px}
-.nodata{color:#4A5578;padding:20px;text-align:center}
-.gc.wide .row2{margin-top:18px}
+.gc.ov{width:min(720px,100%);height:min(700px,100%);padding:0;overflow:hidden;display:flex;flex-direction:column;text-align:left}
+.ovh{display:flex;align-items:center;justify-content:center;gap:18px;padding:6px 18px;background:linear-gradient(#FFF1BF,#FFFCF5)}
+.champ{display:flex;flex:none}.champ span{width:56px;height:82px;margin-left:-14px;filter:drop-shadow(0 4px 3px rgba(0,0,0,.25))}.champ span:first-child{margin-left:0}.champ svg{width:100%;height:100%;display:block}
+.wn{min-width:0}.wn small{display:flex;align-items:center;gap:6px;font:600 15px Prompt,sans-serif;color:#7A5A00}
+.gc.ov .wn h2{margin:0;font:800 34px/1.35 Prompt,sans-serif;overflow-wrap:anywhere}.gc.ov .wn h2.many{font-size:21px}
+.amt{display:flex;align-items:center;gap:6px;font:600 15px Prompt,sans-serif}.amt b{font-size:20px}.amt .coin{width:22px;height:22px}
+.ovt{display:flex;gap:6px;padding:0 14px;border-bottom:3px solid #E8D9B8}
+.ovt button{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;border:3px solid transparent;border-bottom:0;border-radius:14px 14px 0 0;background:none;color:#4A5578;font:700 16px Prompt,Sarabun,sans-serif;cursor:pointer}
+.ovt button.on{background:#1F2A44;border-color:#1F2A44;color:#fff}
+.ovb{flex:1;min-height:0;overflow:auto;padding:10px 14px}
+.ovb .tch{margin:6px 0}.ovb .tav{width:42px;height:42px}
+.ovb h3{margin:6px 0 4px;font:700 17px Prompt,sans-serif}
+.ovf{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap;padding:10px 14px;border-top:3px solid #E8D9B8}
+.ovf .cfm{font-size:18px;padding:8px 22px}.ovf .wt{font-size:15px;padding:6px 12px}
+.dt2{width:40px;height:40px;border-radius:50%;overflow:hidden;flex:none}.dt2 svg{width:100%;height:100%;display:block}
+.rks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.rks li{display:flex;align-items:center;gap:10px;background:#fff;border:2px solid #E8D9B8;border-radius:14px;padding:5px 12px 5px 8px}
+.rks li.me{border-color:#1F2A44;background:#FFF8DC}
+.rks .no{flex:none;width:28px;height:28px;border-radius:50%;background:#F3EBD8;font:700 15px/28px Prompt,sans-serif;font-style:normal;text-align:center}.rks .lead .no{background:#FFC933}
+.rks .mid{flex:1;min-width:0;display:flex;flex-wrap:wrap;align-items:baseline;column-gap:8px}.rks .nm{flex:1 1 auto;max-width:100%;font:700 16px/1.4 Prompt,Sarabun,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rks em{font-style:normal;font-size:12px;background:#F4B400;border-radius:10px;padding:0 7px;margin-left:4px}
+.rks small{font-size:12.5px;color:#4A5578}
+.rks .tot{display:flex;align-items:center;justify-content:flex-end;gap:4px;min-width:70px;font:700 20px Prompt,sans-serif}.rks .coin{width:22px;height:22px}
+.sbt{order:3;width:100%;display:flex;height:9px;background:#F3EBD8;border-radius:6px;overflow:hidden;margin:1px 0}.sbt i{display:block;height:100%;background:var(--c)}
+.sbt i.hat{background:repeating-linear-gradient(45deg,#fff,#fff 3px,var(--c) 3px,var(--c) 5px)}
+.lg{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:8px;font-size:13px;color:#4A5578}.lg span{display:flex;align-items:center;gap:6px}.lg i{width:14px;height:14px;border-radius:4px;display:inline-block}
+.lg i.solid{background:#1F2A44}.lg i.hat{background:repeating-linear-gradient(45deg,#fff,#fff 3px,#1F2A44 3px,#1F2A44 5px);border:1px solid #1F2A44}
+.kp{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:0 0 10px}.kp.k3{grid-template-columns:repeat(3,1fr)}
+.kp span{background:#F6F0E0;border-radius:12px;padding:6px 2px;text-align:center;font-size:12px;line-height:1.35;color:#4A5578}.kp b{display:block;font:700 20px Prompt,sans-serif;color:#1F2A44}
+.ovb .sk{display:grid;grid-template-columns:minmax(0,172px) 1fr 44px 52px;gap:8px;align-items:center;margin-bottom:4px;font-size:14px}
+.ovb .sk b{font:700 14px Prompt,sans-serif;text-align:right}.ovb .sk small{font-size:12px;color:#4A5578;text-align:right}
+.skb{height:12px;background:#F3EBD8;border-radius:7px;overflow:hidden}.skb i{display:block;height:100%;background:#2F6FDE;border-radius:7px}
+.ovb .sk.low{background:#FFF1E0;border-radius:8px}.ovb .sk.low .skb i{background:#F28C1B}
+.aw{list-style:none;margin:10px 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.aw li{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:8px;align-items:center;background:#fff;border:2px solid #E8D9B8;border-radius:14px;padding:6px 10px}
+.aw .ic{grid-row:1/4;width:28px;height:28px}.aw small{font-size:12px;color:#4A5578}.aw b{font:700 15px/1.35 Prompt,Sarabun,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.aw span{font-size:13px}
+.gph{border:2px solid #E8D9B8;border-radius:14px;background:#fff;padding:8px 12px}
+.gph summary{display:flex;align-items:center;gap:8px;cursor:pointer;list-style:none;font:700 15px Prompt,sans-serif}.gph summary::-webkit-details-marker{display:none}
+.gph .chv{margin-left:auto;display:flex}.gph .chv .ic{width:16px;height:16px;transition:transform .2s}.gph[open] .chv .ic{transform:rotate(90deg)}
+.chs{width:100%;height:auto;display:block;margin-top:8px}
+.pks{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 8px}
+.pks button{flex:none;display:flex;align-items:center;gap:6px;border:2px solid #E8D9B8;background:#fff;border-radius:30px;padding:3px 12px 3px 3px;font:600 14px Prompt,Sarabun,sans-serif;color:#1F2A44;cursor:pointer}
+.pks button.on{border-color:var(--c);box-shadow:0 0 0 2px var(--c);background:color-mix(in srgb,var(--c) 14%,#fff)}
+.pks .dt2{width:30px;height:30px;background:var(--c)}
+.onh{display:flex;align-items:center;gap:14px;margin-bottom:8px}.onh .fig{flex:none;width:62px;height:92px}.onh .fig svg{width:100%;height:100%;display:block}
+.onh div{display:flex;flex-direction:column;min-width:0}.onh b{font:700 19px Prompt,sans-serif;overflow-wrap:anywhere}.ty{font:700 16px Sarabun,sans-serif}.onh small{font-size:13px;color:#4A5578}
+.nt{margin:8px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px;font-size:14.5px;line-height:1.5}
+.nt li{border-radius:12px;padding:6px 10px}.nt .g{background:#E4F7EC}.nt .w{background:#FFF1E0}.nt .s{background:#EAF2FF}.nt li span{display:block;color:#4A5578;font-size:13.5px}
+.nodata{color:#4A5578;padding:14px;text-align:center}
+@media (max-width:520px){
+  .ovh{gap:10px;padding:8px 10px}.champ span{width:52px;height:76px}.gc.ov .wn h2{font-size:26px}.gc.ov .wn h2.many{font-size:17px}
+  .ovt{padding:0 6px}.ovt button{font-size:14px;gap:4px}.ovb{padding:10px 8px}
+  .rks li{gap:7px;padding:5px 8px 5px 6px}.rks .tot{min-width:60px;font-size:17px}.rks .no{width:24px;height:24px;line-height:24px;font-size:13px}.rks .dt2{width:34px;height:34px}.rks small{font-size:11.5px}
+  .ovb .sk{grid-template-columns:minmax(0,1fr) 30% 40px}.ovb .sk small{display:none}
+  .kp{grid-template-columns:repeat(2,1fr)}.kp.k3{grid-template-columns:repeat(3,1fr)}
+  .ovf{gap:8px;padding:8px}.ovf .cfm{font-size:16px;padding:7px 16px}
+}
+@media (max-height:620px){.gc.ov{height:auto;max-height:none;overflow:visible}.ovb{overflow:visible;flex:none}}
+@media (max-height:820px) and (min-width:521px){.ovb .kp span{padding:3px 2px}.ovb .kp b{font-size:18px}.ovb .ovt button{min-height:38px}.ovt button{min-height:38px}.aw{margin:6px 0}.aw li{padding:3px 10px}}
+.ovt button.on .ic{background:#fff;border-radius:7px;padding:2px;width:24px;height:24px;vertical-align:middle}
+.gc.ov .wn h2.many span{white-space:nowrap}
 .pk{width:100%;align-self:stretch}.pkg{width:100%}
 
 /* ===== หน้าแรก: ทางเข้าตลาด ===== */
@@ -448,7 +475,6 @@ header #gd{margin-left:auto}header .rb.on{margin-left:0}
 .tch.ok .tbub{background:#E4F7EC;border-color:#4FBF86}.tch.ok .tbub b{color:#1F7A50}
 .tch.bad .tbub{background:#FFF1E0;border-color:#F0A04B}
 .tch.lob{max-width:620px;margin:6px auto 4px}
-.sec .tch{margin:0 0 10px}
 .gh{display:flex;align-items:flex-end;gap:12px;margin-bottom:12px}
 .gfull{flex:none;width:92px;height:132px;display:block;filter:drop-shadow(0 4px 3px rgba(0,0,0,.25))}.gfull svg{width:100%;height:100%;display:block}
 .gb2{flex:1;min-width:0}.gb2 h2{text-align:left;margin:0 0 8px;font-size:26px}
@@ -587,6 +613,18 @@ header #gd{margin-left:0}
 }
 .hbtn,#rcode{white-space:nowrap}
 header .rb{flex-wrap:wrap}
+
+/* ===== แถบเลื่อนเวลาเล่น ===== */
+.mval{display:block;font:800 40px/1.2 Prompt,sans-serif;color:#2F6FDE;font-variant-numeric:tabular-nums}
+.rng{max-width:520px;margin:4px auto 0;padding:0 4px}
+#mrange{-webkit-appearance:none;appearance:none;display:block;width:100%;height:44px;margin:0;background:transparent;cursor:pointer;touch-action:pan-y}
+#mrange::-webkit-slider-runnable-track{height:16px;border-radius:10px;border:3px solid #1F2A44;background:linear-gradient(90deg,#F28C1B var(--p,0%),#F3EBD8 var(--p,0%))}
+#mrange::-webkit-slider-thumb{-webkit-appearance:none;width:36px;height:36px;margin-top:-13px;border-radius:50%;border:4px solid #1F2A44;background:radial-gradient(circle,#fff 0 6px,#FFC933 7px);box-shadow:0 3px 6px rgba(0,0,0,.3)}
+#mrange::-moz-range-track{height:10px;border-radius:10px;border:3px solid #1F2A44;background:#F3EBD8}
+#mrange::-moz-range-progress{height:10px;border-radius:10px;background:#F28C1B}
+#mrange::-moz-range-thumb{width:28px;height:28px;border-radius:50%;border:4px solid #1F2A44;background:radial-gradient(circle,#fff 0 6px,#FFC933 7px)}
+#mrange:focus-visible{outline:3px solid #2F6FDE;outline-offset:3px;border-radius:12px}
+.rlb{display:flex;justify-content:space-between;font:600 15px Sarabun,sans-serif;color:#4A5578}
 </style>
 </head>
 <body>
@@ -820,7 +858,8 @@ const SKN={ratio:'อัตราส่วนพื้นฐาน',part:'แบ
 const SKT={ratio:'ฝึกหา ห.ร.ม. เพื่อทำอัตราส่วนอย่างต่ำ และคูณหรือหารทั้งสองจำนวนด้วยเลขเดียวกัน',part:'นับจำนวนส่วนทั้งหมดก่อน แล้วหาว่า 1 ส่วนเท่ากับเท่าไร จึงค่อยคูณตามส่วนที่ต้องการ',pct:'ร้อยละคือเศษส่วนที่มีส่วนเป็น 100 ลองเปลี่ยนเป็นเศษส่วนอย่างต่ำก่อน แล้วคูณให้ส่วนเป็น 100',money:'หาจำนวนเงินที่ลดหรือเพิ่มก่อน (ราคา × ร้อยละ ÷ 100) แล้วค่อยลบหรือบวกกับราคาเดิม',mix:'แยกโจทย์เป็นขั้น ๆ เขียนสิ่งที่รู้ก่อน แล้วทำทีละขั้น อย่าข้ามไปหาคำตอบสุดท้ายเลย'};
 function skillOf(c){if(c.deck==='M')return 'mix';const m=SKM[c.deck];for(const k in m)if(m[k].includes(c.no))return k;return 'ratio'}
 const newSt=()=>({a:{},tm:0,n:0,to:0,cs:0,bs:0,rin:0,rout:0,bg:0,tk:0});
-const MINS=[15,20,30,40,50];
+const MIN_T=15,MAX_T=90,STEP_T=5,DEF_T=20;
+const fixMin=v=>{v=Number(v);return v>=MIN_T&&v<=MAX_T?Math.round(v/STEP_T)*STEP_T:DEF_T};
 const REVT=30,TM=120,MAXP=6,PREFIX='ratio-mkt-',ALPH='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',LET=['ก','ข','ค','ง'];
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const parseEff=v=>parseInt(String(v).replace('−','-'),10);
@@ -1014,7 +1053,7 @@ function act(pid,m){
   switch(m.t){
     case 'start':
       if(isHost&&S.phase==='lobby'){
-        S.minutes=MINS.includes(+m.minutes)?+m.minutes:20;
+        S.minutes=fixMin(m.minutes);
         S.players.forEach(x=>{x.coins=START;x.pos=1;x.turns=0;x.st=newSt()});
         S.endAt=Date.now()+S.minutes*60000;S.hist=[S.players.map(()=>START)];armEnd();
         S.cur=0;S.msgs=[];S.card=null;S.res=null;S.own={};S.note='';S.buy=null;S.phase='roll';H.queue={};publish();
@@ -1210,6 +1249,22 @@ function onState(s){
   $('#rcode').textContent=roomCode;
 }
 let stageKey='';
+/* แถบเลื่อนเวลา: สร้างครั้งเดียว ไม่วาดทับตอนมีคนเข้าห้อง นิ้วที่กำลังลากจึงไม่หลุด */
+function showMin(v){
+  const r=$('#mrange');
+  $('#mval').textContent=v+' นาที';
+  r.style.setProperty('--p',(v-MIN_T)/(MAX_T-MIN_T)*100+'%');
+  r.setAttribute('aria-valuetext',v+' นาที');
+}
+function renderTime(host){
+  const el=$('#lset'),head=`<h3>${ic('clock')} เวลาเล่น</h3>`;
+  if(!host){el.innerHTML=head+`<div class="wait2"><b>${S.minutes} นาที</b><span>รอเจ้าของห้องกดเริ่มเกม…</span></div>`;return}
+  if(!$('#mrange'))el.innerHTML=head+`<output id="mval" class="mval" for="mrange"></output>
+<div class="rng"><input type="range" id="mrange" min="${MIN_T}" max="${MAX_T}" step="${STEP_T}" aria-label="เวลาเล่น (นาที)"><div class="rlb"><span>${MIN_T} นาที</span><span>${MAX_T} นาที</span></div></div>
+<p class="hnt">เลื่อนเพื่อเลือกเวลา (ครั้งละ ${STEP_T} นาที) · ใกล้หมดเวลา ระบบต่อให้ทุกคนได้เล่นจำนวนตาเท่ากัน</p><button class="big go" id="gostart"></button><p class="hnt">เล่นได้สูงสุด ${MAXP} คนต่อกระดาน</p>`;
+  $('#mrange').value=S.minutes;showMin(S.minutes);
+  $('#gostart').innerHTML=`${ic('dice')} เริ่มเกม (${S.players.length} คน)`;
+}
 function renderLobby(){
   $('#lcode').textContent=roomCode;
   $('#lcnt').textContent=S.players.length+'/'+MAXP;
@@ -1223,7 +1278,7 @@ function renderLobby(){
   const who=S.players.map(p=>p.id+':'+p.ci+':'+p.name).join('|');
   if(who!==stageKey){stageKey=who;$('#lqueue').innerHTML=S.players.map((p,i)=>`<div class="act" style="--c:${TC[p.ci]};--d:${i*.35}s"><div class="bd2">${full(p.ci)}</div><b>${esc(p.name)}</b></div>`).join('')}
   $('#ltch').innerHTML=tch(host?'ยินดีต้อนรับสู่ตลาดนัด! ส่งรหัสห้องให้เพื่อน เลือกตัวละคร แล้วกดเริ่มเกมได้เลย':'ยินดีต้อนรับ! เลือกตัวละครที่ชอบ แล้วรอเจ้าของห้องเริ่มเกมนะ','lob');
-  $('#lset').innerHTML=host?`<h3>${ic('clock')} เวลาเล่น</h3><div class="rr">${MINS.map(n=>`<button class="rd ${n===S.minutes?'on':''}" data-m="${n}">${n} นาที</button>`).join('')}</div><p class="hnt">ใกล้หมดเวลา ระบบต่อให้ทุกคนได้เล่นจำนวนตาเท่ากัน</p><button class="big go" id="gostart">${ic('dice')} เริ่มเกม (${S.players.length} คน)</button><p class="hnt">เล่นได้สูงสุด ${MAXP} คนต่อกระดาน</p>`:`<h3>${ic('clock')} เวลาเล่น</h3><div class="wait2"><b>${S.minutes} นาที</b><span>รอเจ้าของห้องกดเริ่มเกม…</span></div>`;
+  renderTime(host);
   $('#lrules').innerHTML=`<p>ทุกคนเริ่มเกมด้วย <b>${START} เหรียญ</b> หลังตอบการ์ดเสร็จ ถ้าช่องที่ยืนอยู่เป็นแผงร้านค้า ซื้อได้ด้วยเหรียญ (ร้านเล็ก ${BASE.R} · ร้านกลาง ${BASE.P} · ร้านใหญ่ ${BASE.M})</p><p>เพื่อนมาตกช่องของคุณ ต้องจ่ายค่าเช่า <b>ร้อยละ ${RENTP}</b> ของราคาแผง ซื้อต่อแผงคนอื่นได้ในราคาเพิ่มอีก <b>ร้อยละ ${UPP}</b> (ซื้อต่อได้ 2 ครั้ง)</p><p>ผู้ชนะ = เหรียญ + มูลค่าแผงที่ถือ มากที่สุด</p>`;
 }
 function renderBoard(){
@@ -1336,7 +1391,7 @@ function renderQ(){
     const dtxt=dl>0?'+'+dl+' เหรียญ':dl<0?'−'+Math.abs(dl)+' เหรียญ':'ไม่ได้เหรียญ';
     const title=res.timeout?'หมดเวลา!':res.ok?'ถูกต้อง!':'ยังไม่ถูกต้อง';
     const steps=c.steps.map((s,i)=>`<div class="st"><i style="background:${d.color}">${i+1}</i><span>${s.replace(/→/g,ic('arrow'))}</span></div>`).join('');
-    rv=`<div class="rv ${res.ok?'ok':'bad'}"><div class="bn2"><span class="bt1">${title}</span><span class="bt2">${esc(t.name)} ${dtxt}</span></div><div class="ra"><small>${c.deck==='E'?'ผลที่ได้':'คำตอบ'}</small><b>${c.ans}</b></div>${tch(res.ok?'เก่งมาก! มาดูวิธีคิดด้วยกันนะ':res.timeout?'หมดเวลาแล้ว ไม่เป็นไร มาดูวิธีคิดด้วยกัน':'ไม่เป็นไรนะ ผิดเป็นครู! มาดูวิธีคิดด้วยกัน',res.ok?'ok':'bad')}${steps}<div class="nx">${mine||role==='host'?'<button class="cfm sk" id="skp">ไปต่อ</button>':''}</div></div>`;
+    rv=`<div class="rv ${res.ok?'ok':'bad'}"><div class="bn2"><span class="bt1">${title}</span><span class="bt2">${esc(t.name)} ${dtxt}</span></div><div class="ra"><small>${c.deck==='E'?'ผลที่ได้':'คำตอบ'}</small><b>${c.ans}</b></div>${tch(res.ok?'เก่งมาก! มาดูวิธีคิดด้วยกันนะ':res.timeout?'หมดเวลาแล้ว ไม่เป็นไร มาดูวิธีคิดด้วยกัน':'ไม่เป็นไรนะ เก่งมากที่ได้ลองคิด! มาดูวิธีคิดด้วยกัน ข้อต่อไปทำได้แน่นอน',res.ok?'ok':'bad')}${steps}<div class="nx">${mine||role==='host'?'<button class="cfm sk" id="skp">ไปต่อ</button>':''}</div></div>`;
   }
   const fxNew=rev&&res.seq!==lastFx;
   el.innerHTML=`<div class="qc ${rev?(res.ok?'ok':'bad'):''} ${fxNew?'fx':''}" style="--dc:${d.color};--dl:${d.light}"><div class="qh"><div class="pill" style="background:${d.color}">${d.name}</div><div class="num">${c.no}/${c.total}</div><div class="who2" style="background:${TC[t.ci]}">${esc(t.name)}${mine?' (คุณ)':''}</div><div class="sp"></div>${reward}</div>${S.note?`<div class="note">${esc(S.note)}</div>`:''}<div class="tbar ${rev?'rev':''}"><i id="tfill"></i><b id="tnum"></b></div><div class="qbody"><div class="qa"><div class="art3" style="border-color:${d.color}">${scenes[c.scene]}</div><div class="ttl2" style="color:${d.color}">${c.title}</div><div class="txt2">${c.text}</div></div><div class="qr">${rev?rv:`<div class="opts">${opts}</div>${foot}`}${rev?`<div class="opts opr">${opts}</div>`:''}</div></div></div>`;
@@ -1419,72 +1474,91 @@ function lineChart(){
   return `<svg viewBox="0 0 ${W} ${Hh}" class="chs" role="img" aria-label="กราฟทรัพย์สินของผู้เล่นตลอดเกม">${g}${lines}</svg>`;
 }
 function legend(){return `<div class="lg">${S.players.map(p=>`<span><i style="background:${TC[p.ci]}"></i>${esc(p.name)}</span>`).join('')}</div>`}
-function stackBars(rk){
+/* หน้าสรุปผล: ผู้ชนะอยู่ด้านบน รายละเอียดแยกเป็นแท็บ */
+let ovTab='rank',ovSel=null,ovChart=false;
+const OVT=[['rank','trophy','อันดับ'],['room','abacus','ทั้งห้อง'],['one','search','รายคน']];
+const rankOf=p=>1+S.players.filter(x=>assetsOf(S,x)>assetsOf(S,p)).length;
+const okOf=st=>Object.values(st.a).reduce((a,v)=>a+v[1],0);
+const skillRows=ps=>SKO.map(k=>{let n=0,ok=0;ps.forEach(p=>{const a=(p.st&&p.st.a[k])||[0,0];n+=a[0];ok+=a[1]});return{k,n,ok,q:pct(ok,n)}}).filter(r=>r.n);
+const skillBars=(rows,color,low)=>rows.length?rows.map(r=>`<div class="sk ${r.k===low?'low':''}"><span>${SKN[r.k]}</span><div class="skb"><i style="width:${r.q}%${color?';background:'+color:''}"></i></div><b>${r.q}%</b><small>${r.ok}/${r.n} ข้อ</small></div>`).join(''):'<div class="nodata">ยังไม่มีการตอบการ์ด</div>';
+const kpi=(v,l)=>`<span><b>${v}</b>${l}</span>`;
+function rankView(rk){
   const mx=Math.max(...rk.map(p=>assetsOf(S,p)),1);
-  return rk.map(p=>{const a=assetsOf(S,p),c=p.coins,st=a-c;
-    return `<div class="sb"><span class="sbn">${esc(p.name)}</span><div class="sbt"><i class="c1" style="width:${c/mx*100}%;background:${TC[p.ci]}"></i><i class="c2s" style="width:${st/mx*100}%;border-color:${TC[p.ci]};color:${TC[p.ci]}"></i></div><b>${a}</b><small>เหรียญ ${c} + แผง ${st}</small></div>`}).join('')+`<div class="lg"><span><i style="background:#1F2A44"></i>เหรียญในกระเป๋า</span><span><i class="hat"></i>มูลค่าแผงที่ถือ</span></div>`;
+  return `<ol class="rks">${rk.map(p=>{const a=assetsOf(S,p),c=p.coins,v=a-c,st=p.st||newSt(),r=rankOf(p);
+    return `<li class="${p.id===me.id?'me':''} ${r===1?'lead':''}" style="--c:${TC[p.ci]}"><i class="no">${r}</i><span class="dt2" style="background:${TC[p.ci]}">${head(p.ci)}</span>
+<div class="mid"><b class="nm">${esc(p.name)}${p.id===me.id?' <em>คุณ</em>':''}</b><div class="sbt"><i style="width:${c/mx*100}%"></i><i class="hat" style="width:${v/mx*100}%"></i></div><small>เหรียญ ${c} + แผง ${v} · ตอบถูก ${okOf(st)}/${st.n}</small></div>
+<span class="tot">${coin}${a}</span></li>`}).join('')}</ol>
+<div class="lg"><span><i class="solid"></i>เหรียญในกระเป๋า</span><span><i class="hat"></i>มูลค่าแผงที่ถือ</span></div>`;
 }
-function skillRoom(){
-  return SKO.map(k=>{
-    let n=0,ok=0;S.players.forEach(p=>{const a=(p.st&&p.st.a[k])||[0,0];n+=a[0];ok+=a[1]});
-    const q=pct(ok,n);
-    return `<div class="sk"><span>${SKN[k]}</span><div class="skb"><i style="width:${n?q:0}%"></i></div><b>${n?q+'%':'—'}</b><small>${ok}/${n} ข้อ</small></div>`}).join('');
+function roomView(){
+  const rows=skillRows(S.players),n=rows.reduce((a,r)=>a+r.n,0),ok=rows.reduce((a,r)=>a+r.ok,0);
+  const tm=S.players.reduce((a,p)=>a+(p.st?p.st.tm:0),0);
+  const rated=rows.filter(r=>r.n>=2).sort((a,b)=>a.q-b.q);
+  const low=rated.length>1&&rated[0].q<rated[rated.length-1].q?rated[0]:null;
+  const first=f=>S.players.filter(p=>p.st&&p.st.n).sort(f)[0],aw=[];
+  const fast=first((a,b)=>a.st.tm/a.st.n-b.st.tm/b.st.n),rent=first((a,b)=>b.st.rin-a.st.rin),run=first((a,b)=>b.st.bs-a.st.bs);
+  const add=(i,t,p,v)=>aw.push(`<li>${ic(i)}<small>${t}</small><b>${esc(p.name)}</b><span>${v}</span></li>`);
+  if(fast&&S.players.length>1)add('bolt','ตอบเร็วที่สุด',fast,Math.round(fast.st.tm/fast.st.n)+' วินาที/ข้อ');
+  const rp=S.players.slice().sort((a,b)=>(b.st?b.st.rin:0)-(a.st?a.st.rin:0))[0];
+  if(rp&&rp.st&&rp.st.rin>0)add('bag','เก็บค่าเช่ามากที่สุด',rp,rp.st.rin+' เหรียญ');
+  if(run&&run.st.bs>=3)add('target','ตอบถูกติดกันยาวที่สุด',run,run.st.bs+' ข้อ');
+  return `<div class="kp k3">${kpi(n?pct(ok,n)+'%':'—','ตอบถูกทั้งห้อง')}${kpi(n?Math.round(tm/n)+' วิ':'—','เวลาเฉลี่ยต่อข้อ')}${kpi(Math.max(...S.players.map(p=>p.turns)),'ตาที่เล่นต่อคน')}</div>
+<h3>ความแม่นแยกตามเนื้อหา</h3>${skillBars(rows,'',low&&low.k)}
+${low?tch(`ควรทบทวนด้วยกัน: <strong>${SKN[low.k]}</strong><br>${SKT[low.k]}`):''}
+${aw.length?`<ul class="aw">${aw.join('')}</ul>`:''}
+<details class="gph" ${ovChart?'open':''}><summary>${ic('chart')}กราฟทรัพย์สินตลอดเกม<span class="chv">${ic('chev')}</span></summary>${lineChart()}${legend()}</details>`;
 }
-function analyze(p,rk){
-  const st=p.st||newSt(),tot=st.n,ok=Object.values(st.a).reduce((a,v)=>a+v[1],0),acc=pct(ok,tot),avg=tot?Math.round(st.tm/tot):0;
-  const sks=SKO.filter(k=>st.a[k]&&st.a[k][0]>0).map(k=>({k,n:st.a[k][0],ok:st.a[k][1],q:pct(st.a[k][1],st.a[k][0])}));
-  const sorted=sks.slice().sort((a,b)=>b.q-a.q||b.n-a.n);
-  const best=sorted[0],worst=sorted.length>1?sorted[sorted.length-1]:null;
+function oneView(rk){
+  const p=rk.find(x=>x.id===ovSel)||rk.find(x=>x.id===me.id)||rk[0];ovSel=p.id;
+  const st=p.st||newSt(),tot=st.n,ok=okOf(st),acc=pct(ok,tot),avg=tot?Math.round(st.tm/tot):0;
+  const rows=skillRows([p]),sorted=rows.slice().sort((a,b)=>b.q-a.q||b.n-a.n),best=sorted[0],worst=sorted[sorted.length-1];
   const props=st.bg+st.tk,net=st.rin-st.rout;
-  let ty,em,ds;
-  if(!tot){ty='ผู้เล่นหน้าใหม่';em='seed';ds='ยังไม่ได้ตอบการ์ดเลย รอบหน้าลองลุยดูนะ'}
-  else if(acc>=85&&props>=2){ty='เจ้าพ่อตลาดนัด';em='crown';ds='ตอบแม่นและลงทุนแผงเก่ง ทั้งคิดเลขและบริหารเหรียญไปพร้อมกัน'}
-  else if(acc>=80){ty='นักคิดแม่นยำ';em='target';ds='ตอบถูกเกือบทุกข้อ เป็นฐานที่ดีมาก เหลือเพียงใช้เหรียญให้คุ้ม'}
-  else if(props>=3&&acc<70){ty='นักลงทุนใจกล้า';em='stall';ds='ชอบซื้อแผงมาก ลงทุนกล้า แต่คำตอบยังพลาดบ้าง'}
-  else if(net>=20){ty='เจ้าของค่าเช่า';em='bag';ds='แผงของคุณเก็บค่าเช่าได้ดี เลือกทำเลได้เก่ง'}
-  else if(avg&&avg<=25&&acc<60){ty='สายเร็วใจร้อน';em='bolt';ds='ตอบไวมาก แต่ความเร็วทำให้พลาดบ่อย ลองอ่านโจทย์อีกรอบก่อนกดยืนยัน'}
-  else if(avg>=60&&acc>=60){ty='นักคิดใจเย็น';em='calm';ds='คิดละเอียดและมักได้คำตอบที่ถูก ถ้าฝึกให้เร็วขึ้นจะยิ่งเก่ง'}
-  else{ty='นักสำรวจตลาดนัด';em='compass';ds='กำลังเรียนรู้กติกาและโจทย์ ทุกการ์ดคือการฝึกที่ดี'}
-  const pos=rk.indexOf(p)+1;
+  let ty,em;
+  if(!tot){ty='ผู้เล่นหน้าใหม่';em='seed'}
+  else if(acc>=85&&props>=2){ty='เจ้าพ่อตลาดนัด';em='crown'}
+  else if(acc>=80){ty='นักคิดแม่นยำ';em='target'}
+  else if(props>=3&&acc<70){ty='นักลงทุนใจกล้า';em='stall'}
+  else if(net>=20){ty='เจ้าของค่าเช่า';em='bag'}
+  else if(avg&&avg<=25&&acc<60){ty='สายเร็วใจร้อน';em='bolt'}
+  else if(avg>=60&&acc>=60){ty='นักคิดใจเย็น';em='calm'}
+  else{ty='นักสำรวจตลาดนัด';em='compass'}
   const notes=[];
-  if(best&&best.n>=1)notes.push(`<li class="g"><b>จุดแข็ง:</b> ${SKN[best.k]} ถูก ${best.ok}/${best.n} ข้อ (${best.q}%)${st.bs>=3?` · ตอบถูกติดกันสูงสุด ${st.bs} ข้อ`:''}</li>`);
-  if(worst&&worst.q<best.q)notes.push(`<li class="w"><b>ควรฝึกเพิ่ม:</b> ${SKN[worst.k]} ถูก ${worst.ok}/${worst.n} ข้อ (${worst.q}%)<br><span>เคล็ดลับ: ${SKT[worst.k]}</span></li>`);
-  else if(sks.length&&acc<100&&best)notes.push(`<li class="w"><b>ควรฝึกเพิ่ม:</b> ทบทวนข้อที่พลาดใน${SKN[best.k]}<br><span>เคล็ดลับ: ${SKT[best.k]}</span></li>`);
-  if(st.to)notes.push(`<li class="w"><b>หมดเวลา ${st.to} ข้อ:</b> ถ้าไม่มั่นใจให้เลือกคำตอบที่ตัดตัวเลือกผิดได้ก่อน</li>`);
-  notes.push(`<li class="s"><b>กลยุทธ์ตลาดนัด:</b> ${props?`ซื้อ/ซื้อต่อ ${props} แผง`:'ยังไม่ซื้อแผงเลย'} · รับค่าเช่า ${st.rin} · จ่ายค่าเช่า ${st.rout}${net>0?' (ได้เปรียบ +'+net+')':net<0?' (เสียเปรียบ '+net+')':''}</li>`);
-  const bars=SKO.map(k=>{const a=st.a[k];return `<div class="sk"><span>${SKN[k]}</span><div class="skb"><i style="width:${a&&a[0]?pct(a[1],a[0]):0}%;background:${TC[p.ci]}"></i></div><b>${a&&a[0]?pct(a[1],a[0])+'%':'—'}</b></div>`}).join('');
-  return `<div class="an ${p.id===me.id?'me':''}" style="--c:${TC[p.ci]}"><div class="anh"><span class="dt2" style="background:${TC[p.ci]}">${head(p.ci)}</span><div><b>${esc(p.name)}${p.id===me.id?' (คุณ)':''}</b><span class="ty">${ic(em)} ${ty}</span></div><span class="pos">#${pos}</span></div><p class="ds">${ds}</p><div class="kp"><span><b>${acc}%</b>ตอบถูก (${ok}/${tot})</span><span><b>${avg}s</b>เวลาเฉลี่ย/ข้อ</span><span><b>${st.bs}</b>ถูกติดกัน</span><span><b>${props}</b>แผงที่ซื้อ</span></div>${bars}<ul class="nt">${notes.join('')}</ul></div>`;
-}
-function roomInsight(rk){
-  const out=[];
-  const rows=SKO.map(k=>{let n=0,ok=0;S.players.forEach(p=>{const a=(p.st&&p.st.a[k])||[0,0];n+=a[0];ok+=a[1]});return{k,n,q:pct(ok,n)}}).filter(r=>r.n>=2);
-  if(rows.length){rows.sort((a,b)=>b.q-a.q);out.push(`ทั้งห้องเก่งที่สุดเรื่อง <b>${SKN[rows[0].k]}</b> (${rows[0].q}%)`);
-    if(rows.length>1&&rows[rows.length-1].q<rows[0].q)out.push(`หัวข้อที่ควรทบทวนร่วมกันคือ <b>${SKN[rows[rows.length-1].k]}</b> (${rows[rows.length-1].q}%) — ${SKT[rows[rows.length-1].k]}`)}
-  const withN=S.players.filter(p=>p.st&&p.st.n>0);
-  if(withN.length>1){const f=withN.slice().sort((a,b)=>a.st.tm/a.st.n-b.st.tm/b.st.n)[0];out.push(`ตอบเร็วที่สุด: <b>${esc(f.name)}</b> (เฉลี่ย ${Math.round(f.st.tm/f.st.n)} วินาที/ข้อ)`)}
-  const r=S.players.slice().sort((a,b)=>(b.st?b.st.rin:0)-(a.st?a.st.rin:0))[0];
-  if(r&&r.st&&r.st.rin>0)out.push(`เก็บค่าเช่าได้มากที่สุด: <b>${esc(r.name)}</b> (${r.st.rin} เหรียญ)`);
-  const b=S.players.slice().sort((a,b)=>((b.st?b.st.bs:0)-(a.st?a.st.bs:0)))[0];
-  if(b&&b.st&&b.st.bs>=3)out.push(`ตอบถูกติดกันยาวที่สุด: <b>${esc(b.name)}</b> (${b.st.bs} ข้อ)`);
-  out.push(`เล่นครบคนละ ${Math.max(...S.players.map(p=>p.turns))} ตา`);
-  return out.map(x=>`<li>${x}</li>`).join('');
+  if(best&&best.ok)notes.push(`<li class="g"><b>จุดแข็ง:</b> ${SKN[best.k]} (ถูก ${best.ok}/${best.n} ข้อ)</li>`);
+  if(worst&&worst.ok<worst.n)notes.push(`<li class="w"><b>ควรฝึกเพิ่ม:</b> ${SKN[worst.k]} (ถูก ${worst.ok}/${worst.n} ข้อ)<span>${SKT[worst.k]}</span></li>`);
+  if(st.to)notes.push(`<li class="w"><b>หมดเวลา ${st.to} ข้อ:</b> ลองตัดตัวเลือกที่ผิดออกก่อน แล้วเลือกคำตอบ</li>`);
+  if(!tot)notes.push('<li class="s">ยังไม่ได้ตอบการ์ด รอบหน้าลองลุยดูนะ</li>');
+  return `<div class="pks">${rk.map(x=>`<button data-p="${esc(x.id)}" class="${x.id===p.id?'on':''}" aria-pressed="${x.id===p.id}" style="--c:${TC[x.ci]}"><span class="dt2">${head(x.ci)}</span><span>${esc(x.name)}</span></button>`).join('')}</div>
+<div class="one" style="--c:${TC[p.ci]}"><div class="onh"><span class="fig">${full(p.ci)}</span><div><b>${esc(p.name)}${p.id===me.id?' (คุณ)':''}</b><span class="ty">${ic(em)} ${ty}</span><small>อันดับ ${rankOf(p)} จาก ${rk.length} คน · ซื้อ/ซื้อต่อ ${props} แผง</small></div></div>
+<div class="kp">${kpi(tot?acc+'%':'—',`ตอบถูก ${ok}/${tot}`)}${kpi(tot?avg+' วิ':'—','เวลาต่อข้อ')}${kpi(st.rin,'ได้ค่าเช่า')}${kpi(st.rout,'จ่ายค่าเช่า')}</div>
+${rows.length?skillBars(rows,TC[p.ci]):''}<ul class="nt">${notes.join('')}</ul></div>`;
 }
 function renderOver(){
   const g=$('#gv');
   if(S.phase!=='over'){g.classList.remove('on');overShown=false;return}
+  if(!overShown){ovTab='rank';ovSel=null;ovChart=false}
   const rk=S.players.slice().sort((a,b)=>assetsOf(S,b)-assetsOf(S,a));
-  const top=assetsOf(S,rk[0]);
-  const keep=g.firstElementChild&&overShown?g.scrollTop:0;
-  g.innerHTML=`<div class="gc wide"><h2>จบเกม! ผู้ชนะคือ</h2><div class="winner">${rk.filter(p=>assetsOf(S,p)===top).map(p=>`<span style="color:${TC[p.ci]}">${esc(p.name)}</span>`).join(' และ ')}</div>${tch('จบเกมแล้ว ยินดีด้วยกับ '+rk.filter(p=>assetsOf(S,p)===top).map(p=>esc(p.name)).join(' และ ')+'! ทุกคนเก่งมาก ลองดูผลสรุปด้านล่างนะ','ok')}<div class="rk">${rk.map((p,i)=>`<div class="rw ${p.id===me.id?'me':''}"><b>${i+1}</b><span class="dt2" style="background:${TC[p.ci]}">${head(p.ci)}</span><span class="rn">${esc(p.name)}${p.id===me.id?' (คุณ)':''}</span><span class="rc">${coin}${assetsOf(S,p)}</span><small class="rs">เหรียญ ${p.coins} · แผง ${myCells(S,p.id).length} · เล่น ${p.turns} ตา</small></div>`).join('')}</div>
-  <div class="sec"><h3>${ic('chart')} ทรัพย์สินตลอดเกม</h3>${lineChart()}${legend()}</div>
-  <div class="grid2"><div class="sec"><h3>${ic('trophy')} ทรัพย์สินรวม</h3>${stackBars(rk)}</div><div class="sec"><h3>${ic('abacus')} ความแม่นของทั้งห้อง แยกตามเนื้อหา</h3>${skillRoom()}</div></div>
-  <div class="sec"><h3>${ic('search')} วิเคราะห์ผู้เล่นแต่ละคน</h3><div class="ang">${rk.map(p=>analyze(p,rk)).join('')}</div></div>
-  <div class="sec"><h3>${ic('bulb')} ครูน็อตสรุปให้ทั้งห้อง</h3>${tch('ครูน็อตสังเกตการเล่นของพวกเรามาให้แล้ว')}<ul class="ri">${roomInsight(rk)}</ul></div>
-  <div class="row2">${role==='host'?'<button class="cfm" id="again">เล่นอีกครั้ง (กลับห้องรอ)</button>':'<div class="wt">รอเจ้าของห้องเริ่มเกมใหม่…</div>'}<button class="cfm l" id="bye">ออกจากห้อง</button></div></div>`;
+  const top=assetsOf(S,rk[0]),win=rk.filter(p=>assetsOf(S,p)===top);
+  const old=overShown&&$('#ovb'),keep=old?old.scrollTop:0,keepG=overShown?g.scrollTop:0;
+  g.innerHTML=`<div class="gc ov"><div class="ovh"><div class="champ">${win.slice(0,3).map(p=>`<span>${full(p.ci)}</span>`).join('')}</div>
+<div class="wn"><small>${ic('crown')} จบเกม! ${win.length>1?'ผู้ชนะร่วม '+win.length+' คน':'ผู้ชนะคือ'}</small><h2 class="${win.length>1?'many':''}">${win.map(p=>`<span style="color:${TC[p.ci]}">${esc(p.name)}</span>`).join(', ')}</h2><span class="amt">ทรัพย์สิน ${coin}<b>${top}</b></span></div></div>
+<div class="ovt" role="tablist">${OVT.map(([k,i,t])=>`<button role="tab" data-t="${k}" aria-selected="${k===ovTab}" class="${k===ovTab?'on':''}">${ic(i)}${t}</button>`).join('')}</div>
+<div class="ovb" id="ovb" role="tabpanel">${ovTab==='room'?roomView():ovTab==='one'?oneView(rk):rankView(rk)}</div>
+<div class="ovf">${role==='host'?'<button class="cfm" id="again">เล่นอีกครั้ง</button>':'<span class="wt">รอเจ้าของห้องเริ่มเกมใหม่…</span>'}<button class="cfm l" id="bye">ออกจากห้อง</button></div></div>`;
+  const d=g.querySelector('.gph');if(d)d.ontoggle=()=>{ovChart=d.open};
   g.classList.add('on');$('#qv').classList.remove('on');
-  if(!overShown){overShown=true;g.scrollTop=0;sfx.win();confetti(120)}else g.scrollTop=keep;
+  $('#ovb').scrollTop=keep;g.scrollTop=keepG;
+  if(!overShown){overShown=true;sfx.win();confetti(120)}
 }
 $('#gv').onclick=e=>{
+  const t=e.target.closest('[data-t]'),p=e.target.closest('[data-p]');
+  if(t||p){
+    if(t)ovTab=t.dataset.t;else ovSel=p.dataset.p;
+    const strip=$('.pks'),x=strip?strip.scrollLeft:0;
+    renderOver();
+    if(t){$('#ovb').scrollTop=0}else if($('.pks'))$('.pks').scrollLeft=x;
+    const f=$('#gv').querySelector(t?`[data-t="${ovTab}"]`:`[data-p="${ovSel}"]`);if(f)f.focus({preventScroll:true});
+    return;
+  }
   if(e.target.closest('#again'))send({t:'again'});
   if(e.target.closest('#bye'))leave();
 };
@@ -1518,10 +1592,11 @@ function doJoin(){
 $('#jn').onclick=doJoin;
 $('#cd').addEventListener('keydown',e=>{if(e.key==='Enter')doJoin()});
 $('#cd').addEventListener('input',e=>{e.target.value=e.target.value.toUpperCase()});
+/* ระหว่างลาก: อัปเดตเฉพาะเครื่องเจ้าของห้อง · ปล่อยนิ้วแล้วจึงส่งให้ทุกคน */
+$('#lv').addEventListener('input',e=>{if(e.target.id==='mrange'&&role==='host'){S.minutes=fixMin(e.target.value);showMin(S.minutes)}});
+$('#lv').addEventListener('change',e=>{if(e.target.id==='mrange'&&role==='host'){S.minutes=fixMin(e.target.value);publish()}});
 $('#lv').onclick=e=>{
   unlock();
-  const r=e.target.closest('.rd');
-  if(r&&role==='host'){S.minutes=+r.dataset.m;publish();return}
   const cb=e.target.closest('.chb');if(cb&&!cb.disabled){send({t:'char',ci:+cb.dataset.ci});return}
   if(e.target.closest('#gostart'))send({t:'start',minutes:S.minutes});
   if(e.target.closest('#cpc'))copy(roomCode,'คัดลอกรหัสแล้ว');
@@ -1553,12 +1628,12 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')){window.ad
 
 /* ---------- คู่มือการเล่น ---------- */
 const GUIDE=[
-['door','เตรียมห้อง',`เจ้าของห้องกด "สร้างห้องใหม่" แล้วส่งรหัส 5 ตัวให้เพื่อน เพื่อนใส่รหัสในช่อง "รหัสห้อง" แล้วกดเข้าร่วม เล่นได้สูงสุด ${MAXP} คน ทุกคนเลือกตัวละครของตัวเองได้ เจ้าของห้องเลือกเวลาเล่น 15–50 นาที แล้วกดเริ่มเกม`],
+['door','เตรียมห้อง',`เจ้าของห้องกด "สร้างห้องใหม่" แล้วส่งรหัส 5 ตัวให้เพื่อน เพื่อนใส่รหัสในช่อง "รหัสห้อง" แล้วกดเข้าร่วม เล่นได้สูงสุด ${MAXP} คน ทุกคนเลือกตัวละครของตัวเองได้ เจ้าของห้องเลื่อนเลือกเวลาเล่น ${MIN_T}–${MAX_T} นาที แล้วกดเริ่มเกม`],
 ['dice','ถึงตาใคร คนนั้นทอยลูกเต๋า','กดปุ่มทอยลูกเต๋า (หรือกด Space) แล้วตัวละครจะเดินตามแต้มบนกระดาน ผ่านช่องเริ่มต้นรับ +20 เหรียญ'],
 ['cards','ตอบการ์ดโจทย์',`หยุดที่ช่องไหนจะได้การ์ดของช่องนั้น หลังนับถอยหลัง 3 วินาที การ์ดจะเปิด ให้เลือกคำตอบ ก ข ค ง แล้วกด "ยืนยันคำตอบ" ภายใน ${TM/60} นาที ตอบถูกได้เหรียญ ส่วนการ์ดเหตุการณ์อาจได้หรือเสียเหรียญตามโจทย์ ระบบเฉลยและแสดงวิธีคิดให้ทุกคนดู ${REVT} วินาที แล้วเล่นต่ออัตโนมัติ`],
 ['stall','ซื้อแผงร้านค้า',`ถ้าช่องที่หยุดเป็นแผงว่าง ซื้อได้ด้วยเหรียญ (ร้านเล็ก ${BASE.R} · กลาง ${BASE.P} · ใหญ่ ${BASE.M}) ทุกคนเริ่มเกมด้วย ${START} เหรียญ เพื่อนที่มาตกช่องของคุณต้องจ่ายค่าเช่า ร้อยละ ${RENTP} ของราคาแผง ใครอยากได้แผงที่มีเจ้าของแล้ว ซื้อต่อได้ในราคาเพิ่มอีกร้อยละ ${UPP} (ซื้อต่อได้ 2 ครั้ง) เงินเข้ากระเป๋าเจ้าของเดิม`],
 ['clock','หมดเวลา',"เมื่อครบเวลา ระบบจะต่อเวลาให้ทุกคนได้เล่นจำนวนตาเท่ากัน และแจ้งก่อนถึงตาสุดท้าย"],
-['trophy','ใครชนะ','คนที่มี เหรียญ + มูลค่าแผงที่ถืออยู่ มากที่สุด เมื่อจบเกมจะมีกราฟคะแนนและสรุปจุดแข็งจุดอ่อนของผู้เล่นแต่ละคน']
+['trophy','ใครชนะ','คนที่มี เหรียญ + มูลค่าแผงที่ถืออยู่ มากที่สุด เมื่อจบเกมจะมีหน้าสรุปผล แยกเป็น อันดับ ภาพรวมทั้งห้อง และจุดแข็งจุดอ่อนรายคน']
 ];
 function showGuide(on){
   const g=$('#hw');
