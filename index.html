@@ -457,6 +457,36 @@ header #gd{margin-left:auto}header .rb.on{margin-left:0}
 .queue{gap:clamp(0px,1vw,10px);height:clamp(110px,17vw,180px)}
 .hwc h2{text-align:left}
 
+/* ===== ห้องรอ v2 ===== */
+#lv{background:linear-gradient(#CBEAFF 0,#FFF6E5 420px);min-height:calc(100vh - 60px)}
+#lv .bunt{display:block}
+.lob2{max-width:980px;margin:0 auto;padding:18px 16px 40px;display:flex;flex-direction:column;gap:14px}
+.rcard{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;background:#fff;border:4px solid #1F2A44;border-radius:24px;padding:12px 22px;box-shadow:0 6px 0 #1F2A44}
+.rl2{display:flex;align-items:center;gap:16px;flex-wrap:wrap}.rl2 small{font:600 17px Prompt,sans-serif;color:#4A5578}
+#lcode{font:800 clamp(38px,8vw,60px)/1 Prompt,sans-serif;letter-spacing:.18em;color:#2F6FDE}
+.rbt{display:flex;gap:8px;flex-wrap:wrap}.rbt .hbtn{font-size:16px;padding:6px 16px}
+#ltch .tch{max-width:none;margin:0}
+.lgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+@media (max-width:780px){.lgrid{grid-template-columns:1fr}}
+.lcard{background:#fff;border:3px solid #E8D9B8;border-radius:22px;padding:14px 16px;box-shadow:0 4px 0 #E8D9B8}
+.lcard h3{margin:0 0 10px;font:700 20px Prompt,sans-serif;display:flex;align-items:center;gap:8px}.lcard h3 b{margin-left:auto;background:#1F2A44;color:#fff;border-radius:20px;padding:0 12px;font-size:16px}
+#lplayers{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media (max-width:480px){#lplayers{grid-template-columns:1fr}}
+.lp{display:flex;align-items:center;gap:10px;background:color-mix(in srgb,var(--c) 12%,#fff);border:3px solid var(--c);border-radius:16px;padding:6px 10px;flex-wrap:nowrap;min-width:0}
+.lp .av2{flex:none;width:46px;height:46px;border-radius:50%;overflow:hidden;background:var(--c);border:2px solid #fff}.lp .av2 svg{width:100%;height:100%;display:block}
+.lpt{display:flex;flex-direction:column;min-width:0}.lpt b{font:700 17px Prompt,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lpt b em{font-style:normal;font-size:12px;background:#F4B400;border-radius:10px;padding:0 7px;margin-left:4px}
+.lp small{width:auto;font-size:13px;color:#4A5578}
+.lp.empty{border:3px dashed #D8C9A2;background:#FBF6E8}.lp.empty .av2{background:#E8D9B8;border-color:#E8D9B8;color:#9A8A5E;display:flex;align-items:center;justify-content:center;font:700 22px Prompt,sans-serif}.lp.empty b{color:#9A8A5E}
+#lpick .pkg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0}
+@media (max-width:480px){#lpick .pkg{grid-template-columns:repeat(3,1fr)}}
+#lpick .chb{padding:6px 2px}#lpick .chh{width:52px;height:52px}#lpick .chb small{font-size:11px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lset{text-align:center}.lset h3{justify-content:center}
+.lset .rr{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.hnt{margin:8px 0;color:#4A5578;font-size:15px}
+.lset .big{margin:6px auto;min-width:min(100%,320px);font-size:24px}
+.wait2{display:flex;flex-direction:column;gap:4px;align-items:center}.wait2 b{font:800 30px Prompt,sans-serif;color:#2F6FDE}.wait2 span{color:#4A5578}
+.lrule summary{cursor:pointer;font:700 18px Prompt,sans-serif}.lrule div{margin-top:8px;font-size:16px;line-height:1.6;color:#2B3552}.lrule p{margin:6px 0}
+
 </style>
 </head>
 <body>
@@ -479,7 +509,16 @@ header #gd{margin-left:auto}header .rb.on{margin-left:0}
 </div>
 <div class="grd"><div class="queue" id="hchars"></div></div>
 </div></div>
-<div id="lv" hidden><div class="lob"><h2>ห้องรอผู้เล่น</h2><div class="codebox"><span id="lcode"></span><button class="hbtn" id="cpc">คัดลอกรหัส</button><button class="hbtn" id="cpl">คัดลอกลิงก์</button></div><div id="lplayers"></div><div id="lctl"></div></div></div>
+<div id="lv" hidden><div class="bunt"></div><div class="lob2">
+<div class="rcard"><div class="rl2"><small>รหัสห้อง</small><span id="lcode"></span></div><div class="rbt"><button class="hbtn" id="cpc">📋 คัดลอกรหัส</button><button class="hbtn" id="cpl">🔗 คัดลอกลิงก์</button></div></div>
+<div id="ltch"></div>
+<div class="lgrid">
+<section class="lcard"><h3>👥 ผู้เล่นในห้อง <b id="lcnt"></b></h3><div id="lplayers"></div></section>
+<section class="lcard"><h3>🎭 เลือกตัวละคร</h3><div id="lpick"></div></section>
+</div>
+<section class="lcard lset"><div id="lset"></div></section>
+<details class="lcard lrule"><summary>📖 กติกาซื้อแผงโดยย่อ</summary><div id="lrules"></div></details>
+</div></div>
 <div id="bv" hidden><div class="bd" id="bd"></div></div>
 <footer id="ft" style="text-align:center;padding:18px 24px 36px;color:#4A5578;font-size:16px;border-top:2px solid #E8D9B8">ผู้จัดทำ: นายพรรณทัศน์ เพ็งประไพ (ครูน็อต)</footer>
 <div id="qv" aria-modal="true" role="dialog"></div>
@@ -899,16 +938,17 @@ function onState(s){
 }
 function renderLobby(){
   $('#lcode').textContent=roomCode;
+  $('#lcnt').textContent=S.players.length+'/'+MAXP;
   $('#lplayers').innerHTML=Array.from({length:MAXP},(_,i)=>{const p=S.players[i];
-    return p?`<div class="lp" style="border-color:${TC[p.ci]}"><span class="av2" style="background:${TC[p.ci]}">${head(p.ci)}</span><span class="ln">${esc(p.name)}${p.id===me.id?' (คุณ)':''}</span><small>${CN[p.ci]}${p.id===S.players[0].id?' · เจ้าของห้อง':''}</small></div>`
-    :`<div class="lp empty"><span class="av2 em">+</span><span class="ln">รอเพื่อนเข้าห้อง…</span></div>`}).join('');
+    return p?`<div class="lp" style="--c:${TC[p.ci]}"><span class="av2">${head(p.ci)}</span><div class="lpt"><b>${esc(p.name)}${p.id===me.id?' <em>คุณ</em>':''}</b><small>${CN[p.ci]}${p.id===S.players[0].id?' · 👑 เจ้าของห้อง':''}</small></div></div>`
+    :`<div class="lp empty"><span class="av2 em">${i+1}</span><div class="lpt"><b>ว่าง</b><small>รอเพื่อนเข้าห้อง</small></div></div>`}).join('');
   const host=role==='host',mp=S.players.find(x=>x.id===me.id);
   const taken=new Map(S.players.map(p=>[p.ci,p]));
-  const pick=`<div class="pk"><label class="rl">เลือกตัวละครของคุณ</label><div class="pkg">${TK.map((_,i)=>{const o=taken.get(i),mineC=mp&&mp.ci===i;
-    return `<button class="chb ${mineC?'on':''}" data-ci="${i}" ${o&&!mineC?'disabled':''} style="--c:${TC[i]}"><span class="chh">${head(i)}</span><b>${CN[i]}</b>${o&&!mineC?'<small>'+esc(o.name)+'</small>':''}</button>`}).join('')}</div></div>`;
-  const ctl=host?`<label class="rl">เวลาเล่น (ใกล้หมดเวลา ระบบต่อให้ทุกคนได้เล่นจำนวนตาเท่ากัน)</label><div class="rr">${MINS.map(n=>`<button class="rd ${n===S.minutes?'on':''}" data-m="${n}">${n} นาที</button>`).join('')}</div><button class="big go" id="gostart">เริ่มเกม (${S.players.length} คน)</button><div class="sm2">เล่นได้สูงสุด ${MAXP} คนต่อกระดาน · ให้เพื่อนเปิดเกมนี้บนเครื่องตัวเอง แล้วกด "เข้าร่วมห้อง" ใส่รหัสด้านบน</div>`:`<div class="wait">รอเจ้าของห้องเริ่มเกม… เวลาเล่น ${S.minutes} นาที</div>`;
-  $('#lctl').innerHTML=tch(host?'ยินดีต้อนรับสู่ตลาดนัด! เลือกตัวละคร รอเพื่อนเข้าห้อง แล้วกดเริ่มเกมได้เลย':'ยินดีต้อนรับ! เลือกตัวละครที่ชอบ แล้วรอเจ้าของห้องเริ่มเกมนะ','lob')+pick+ctl;
-  $('#lctl').insertAdjacentHTML('beforeend',`<div class="rules"><b>กติกาซื้อแผง</b><br>หลังตอบการ์ดเสร็จ ถ้าช่องที่ยืนอยู่เป็นแผงร้านค้า ซื้อได้ด้วยเหรียญ (ร้านเล็ก ${BASE.R} · ร้านกลาง ${BASE.P} · ร้านใหญ่ ${BASE.M}) ทุกคนเริ่มเกมด้วย ${START} เหรียญ<br>เพื่อนมาตกช่องของคุณ ต้องจ่ายค่าเช่า <b>ร้อยละ ${RENTP}</b> ของราคาแผง<br>ซื้อต่อแผงของคนอื่นได้ ในราคาเพิ่มอีก <b>ร้อยละ ${UPP}</b> (ซื้อต่อได้ 2 ครั้ง) เงินเข้ากระเป๋าเจ้าของเดิม<br>ผู้ชนะ = เหรียญ + มูลค่าแผงที่ถือ มากที่สุด</div>`);
+  $('#lpick').innerHTML=`<div class="pkg">${TK.map((_,i)=>{const o=taken.get(i),mineC=mp&&mp.ci===i;
+    return `<button class="chb ${mineC?'on':''}" data-ci="${i}" ${o&&!mineC?'disabled':''} style="--c:${TC[i]}"><span class="chh">${head(i)}</span><b>${CN[i]}</b><small>${mineC?'ตัวของคุณ':o?esc(o.name):'ว่าง'}</small></button>`}).join('')}</div>`;
+  $('#ltch').innerHTML=tch(host?'ยินดีต้อนรับสู่ตลาดนัด! ส่งรหัสห้องให้เพื่อน เลือกตัวละคร แล้วกดเริ่มเกมได้เลย':'ยินดีต้อนรับ! เลือกตัวละครที่ชอบ แล้วรอเจ้าของห้องเริ่มเกมนะ','lob');
+  $('#lset').innerHTML=host?`<h3>⏱ เวลาเล่น</h3><div class="rr">${MINS.map(n=>`<button class="rd ${n===S.minutes?'on':''}" data-m="${n}">${n} นาที</button>`).join('')}</div><p class="hnt">ใกล้หมดเวลา ระบบต่อให้ทุกคนได้เล่นจำนวนตาเท่ากัน</p><button class="big go" id="gostart">🎲 เริ่มเกม (${S.players.length} คน)</button><p class="hnt">เล่นได้สูงสุด ${MAXP} คนต่อกระดาน</p>`:`<h3>⏱ เวลาเล่น</h3><div class="wait2"><b>${S.minutes} นาที</b><span>รอเจ้าของห้องกดเริ่มเกม…</span></div>`;
+  $('#lrules').innerHTML=`<p>ทุกคนเริ่มเกมด้วย <b>${START} เหรียญ</b> หลังตอบการ์ดเสร็จ ถ้าช่องที่ยืนอยู่เป็นแผงร้านค้า ซื้อได้ด้วยเหรียญ (ร้านเล็ก ${BASE.R} · ร้านกลาง ${BASE.P} · ร้านใหญ่ ${BASE.M})</p><p>เพื่อนมาตกช่องของคุณ ต้องจ่ายค่าเช่า <b>ร้อยละ ${RENTP}</b> ของราคาแผง ซื้อต่อแผงคนอื่นได้ในราคาเพิ่มอีก <b>ร้อยละ ${UPP}</b> (ซื้อต่อได้ 2 ครั้ง)</p><p>ผู้ชนะ = เหรียญ + มูลค่าแผงที่ถือ มากที่สุด</p>`;
 }
 function renderBoard(){
   const n=S.players.length,t=S.players[S.cur],col=TC[t.ci],cell=BD[t.pos-1],k=cell.deck,mine=t.id===me.id,ph=S.phase;
