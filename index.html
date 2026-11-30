@@ -625,6 +625,12 @@ header .rb{flex-wrap:wrap}
 #mrange::-moz-range-thumb{width:28px;height:28px;border-radius:50%;border:4px solid #1F2A44;background:radial-gradient(circle,#fff 0 6px,#FFC933 7px)}
 #mrange:focus-visible{outline:3px solid #2F6FDE;outline-offset:3px;border-radius:12px}
 .rlb{display:flex;justify-content:space-between;font:600 15px Sarabun,sans-serif;color:#4A5578}
+
+/* ===== การ์ดเหตุการณ์ ===== */
+.ev{display:flex;gap:6px;flex-wrap:wrap}
+.ev span{display:flex;align-items:center;gap:5px;color:#fff;border-radius:20px;padding:3px 12px 3px 8px;font:700 15px Prompt,Sarabun,sans-serif}
+.ev .y{background:#1F7A4D}.ev .n{background:#C23B3B}.ev .ic{width:16px;height:16px;vertical-align:0}
+.evn{margin-top:8px;background:#E9E0FB;border-radius:12px;padding:6px 12px;font-size:15px;font-weight:600;color:#4A2C8F}
 </style>
 </head>
 <body>
@@ -663,7 +669,7 @@ header .rb{flex-wrap:wrap}
 <section class="lcard"><h3><span data-ic="face"></span> เลือกตัวละคร</h3><div id="lpick"></div></section>
 </div>
 <section class="lcard lset"><div id="lset"></div></section>
-<details class="lcard lrule"><summary><span data-ic="book"></span>กติกาซื้อแผงโดยย่อ<span class="chv"><span data-ic="chev"></span></span></summary><div id="lrules"></div></details>
+<details class="lcard lrule"><summary><span data-ic="book"></span>กติกาโดยย่อ<span class="chv"><span data-ic="chev"></span></span></summary><div id="lrules"></div></details>
 <div class="lfoot" aria-hidden="true"><div data-mk="basket:#E5484D"></div><div data-mk="basket:#F28C1B"></div><div data-mk="basket:#6CC04A"></div><div data-mk="basket:#8F6BE0"></div></div>
 </div></div>
 <div id="bv" hidden><div class="bd" id="bd"></div></div>
@@ -860,9 +866,8 @@ function skillOf(c){if(c.deck==='M')return 'mix';const m=SKM[c.deck];for(const k
 const newSt=()=>({a:{},tm:0,n:0,to:0,cs:0,bs:0,rin:0,rout:0,bg:0,tk:0});
 const MIN_T=15,MAX_T=90,STEP_T=5,DEF_T=20;
 const fixMin=v=>{v=Number(v);return v>=MIN_T&&v<=MAX_T?Math.round(v/STEP_T)*STEP_T:DEF_T};
-const REVT=30,TM=120,MAXP=6,PREFIX='ratio-mkt-',ALPH='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',LET=['ก','ข','ค','ง'];
+const EFINE=30,REVT=30,TM=120,MAXP=6,PREFIX='ratio-mkt-',ALPH='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',LET=['ก','ข','ค','ง'];
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const parseEff=v=>parseInt(String(v).replace('−','-'),10);
 
 /* ---------- ตัวเลือก 4 ข้อ (ตัวหลอกสร้างอัตโนมัติจากคำตอบ) ---------- */
 const gcd=(a,b)=>b?gcd(b,a%b):a;
@@ -973,7 +978,7 @@ function showView(v){
 function setMsg(t,bad){const e=$('#hmsg');e.textContent=t||'';e.className=bad?'bad':''}
 
 /* ---------- ฝั่งเจ้าของห้อง (เป็นผู้ตัดสินเกม) ---------- */
-function newLobby(){return{own:{},note:'',buy:null,buyEnd:0,v:0,seq:0,land:0,phase:'lobby',players:[],cur:0,minutes:20,endAt:0,hist:[],readyEnd:0,die:1,msgs:[],card:null,opts:null,qEnd:0,revEnd:0,res:null,now:0}}
+function newLobby(){return{own:{},bonus:false,note:'',buy:null,buyEnd:0,v:0,seq:0,land:0,phase:'lobby',players:[],cur:0,minutes:20,endAt:0,hist:[],readyEnd:0,die:1,msgs:[],card:null,opts:null,qEnd:0,revEnd:0,res:null,now:0}}
 function freeCi(){const u=new Set(S.players.map(p=>p.ci));for(let i=0;i<MAXP;i++)if(!u.has(i))return i;return 0}
 function addPlayer(pid,name){
   const act=S.players.filter(p=>p.connected);
@@ -998,7 +1003,7 @@ function hostCreate(code,restored){
     if(restored){
       S=restored;
       S.players.forEach(p=>p.connected=p.id===me.id);
-      if(!['lobby','over'].includes(S.phase)){S.phase='roll';S.card=null;S.opts=null;S.res=null;S.buy=null}
+      if(!['lobby','over'].includes(S.phase)){if(S.res&&S.res.bonus&&S.phase==='reveal')S.bonus=true;S.phase='roll';S.card=null;S.opts=null;S.res=null;S.buy=null}
     }else{S=newLobby();addPlayer(me.id,me.name)}
     H={queue:{},ci:null,timers:[],qTimer:null,endT:null};
     publish();setMsg('');
@@ -1042,7 +1047,7 @@ function hostDrop(c){
   if(S.phase==='lobby'){S.players.splice(i,1);publish();return}
   S.players[i].connected=false;
   if(S.cur===i){
-    if(S.phase==='roll')advance(false);
+    if(S.phase==='roll')advance(!!S.bonus);
     else if(S.phase==='question')resolve(-1);
     else if(S.phase==='buy'&&S.buy&&!S.buy.done)passBuy();
     else publish();
@@ -1056,7 +1061,7 @@ function act(pid,m){
         S.minutes=fixMin(m.minutes);
         S.players.forEach(x=>{x.coins=START;x.pos=1;x.turns=0;x.st=newSt()});
         S.endAt=Date.now()+S.minutes*60000;S.hist=[S.players.map(()=>START)];armEnd();
-        S.cur=0;S.msgs=[];S.card=null;S.res=null;S.own={};S.note='';S.buy=null;S.phase='roll';H.queue={};publish();
+        S.cur=0;S.msgs=[];S.card=null;S.res=null;S.own={};S.note='';S.buy=null;S.bonus=false;S.phase='roll';H.queue={};publish();
       }break;
     case 'char':{
       const q=S.players.find(x=>x.id===pid);
@@ -1072,7 +1077,7 @@ function act(pid,m){
       if(isHost&&S.phase==='over'){
         clearTimers();S.players=S.players.filter(x=>x.connected);
         S.players.forEach(x=>{x.coins=START;x.pos=1;x.turns=0;x.st=newSt()});S.hist=[];
-        S.phase='lobby';S.cur=0;S.card=null;S.res=null;S.msgs=[];S.own={};S.note='';S.buy=null;publish();
+        S.phase='lobby';S.cur=0;S.card=null;S.res=null;S.msgs=[];S.own={};S.note='';S.buy=null;S.bonus=false;publish();
       }break;
   }
 }
@@ -1083,7 +1088,7 @@ function armEnd(){
 }
 function checkEnd(){
   if(!S||['lobby','over'].includes(S.phase))return;
-  if(S.phase==='roll'){
+  if(S.phase==='roll'&&!S.bonus){
     const act=S.players.filter(p=>p.connected);
     if(act.length&&Math.min(...act.map(p=>p.turns))===Math.max(...act.map(p=>p.turns))){clearTimers();S.phase='over';S.card=null;S.buy=null;publish()}
   }
@@ -1132,22 +1137,25 @@ function draw(){
 function resolve(i){
   clearTimeout(H.qTimer);
   const c=list[S.card],t=S.players[S.cur],ok=i===H.ci;
-  let want=0;
-  if(c.deck==='E'){const v=parseEff(c.effect);want=v>0?(ok?v:0):v}else want=ok?c.coins:0;
+  /* การ์ดเหตุการณ์: ถูก = ทอยลูกเต๋าอีกครั้ง, ผิดหรือหมดเวลา = จ่ายค่าปรับ */
+  const ev=c.deck==='E',want=ev?(ok?0:-EFINE):(ok?c.coins:0);
   const st=(t.st=t.st||newSt()),sk=skillOf(c);
   st.a[sk]=st.a[sk]||[0,0];st.a[sk][0]++;
   if(ok){st.a[sk][1]++;st.cs++;st.bs=Math.max(st.bs,st.cs)}else st.cs=0;
   st.tm+=i<0?TM:Math.min(TM,Math.max(0,(Date.now()-(S.qEnd-TM*1000))/1000));st.n++;if(i<0)st.to++;
   const before=t.coins;t.coins=Math.max(0,t.coins+want);
-  S.res={ok,pick:i,correct:H.ci,delta:t.coins-before,timeout:i<0,seq:++S.seq};
+  S.res={ok,bonus:ev&&ok,pick:i,correct:H.ci,delta:t.coins-before,timeout:i<0,seq:++S.seq};
   S.phase='reveal';
   const wait=REVT*1000;
   S.revEnd=Date.now()+wait;publish();
   later(afterReveal,wait);
 }
+/* ทอยอีกครั้ง: คนเดิมเล่นต่อ ยังไม่นับจบตา ทุกคนจึงได้จำนวนตาเท่ากันเหมือนเดิม */
+function rollAgain(){S.bonus=true;S.phase='roll';S.card=null;S.opts=null;S.res=null;S.buy=null;S.note='';S.msgs=[];publish()}
 function afterReveal(){
   clearTimers();
   const t=S.players[S.cur],n=t.pos;
+  if(S.res&&S.res.bonus&&t.connected){rollAgain();return}
   if(buyable(n)){
     const o=S.own[n];let price=null,kind=null;
     if(!o){price=priceAt(n,0);kind='new'}
@@ -1174,7 +1182,7 @@ function doBuy(){
   publish();later(()=>{S.buy=null;advance(true)},3500);
 }
 function advance(count){
-  clearTimers();S.buy=null;S.note='';
+  clearTimers();S.buy=null;S.note='';S.bonus=false;
   const n=S.players.length;
   if(count)S.players[S.cur].turns++;
   S.hist.push(S.players.map(p=>assetsOf(S,p)));
@@ -1279,7 +1287,7 @@ function renderLobby(){
   if(who!==stageKey){stageKey=who;$('#lqueue').innerHTML=S.players.map((p,i)=>`<div class="act" style="--c:${TC[p.ci]};--d:${i*.35}s"><div class="bd2">${full(p.ci)}</div><b>${esc(p.name)}</b></div>`).join('')}
   $('#ltch').innerHTML=tch(host?'ยินดีต้อนรับสู่ตลาดนัด! ส่งรหัสห้องให้เพื่อน เลือกตัวละคร แล้วกดเริ่มเกมได้เลย':'ยินดีต้อนรับ! เลือกตัวละครที่ชอบ แล้วรอเจ้าของห้องเริ่มเกมนะ','lob');
   renderTime(host);
-  $('#lrules').innerHTML=`<p>ทุกคนเริ่มเกมด้วย <b>${START} เหรียญ</b> หลังตอบการ์ดเสร็จ ถ้าช่องที่ยืนอยู่เป็นแผงร้านค้า ซื้อได้ด้วยเหรียญ (ร้านเล็ก ${BASE.R} · ร้านกลาง ${BASE.P} · ร้านใหญ่ ${BASE.M})</p><p>เพื่อนมาตกช่องของคุณ ต้องจ่ายค่าเช่า <b>ร้อยละ ${RENTP}</b> ของราคาแผง ซื้อต่อแผงคนอื่นได้ในราคาเพิ่มอีก <b>ร้อยละ ${UPP}</b> (ซื้อต่อได้ 2 ครั้ง)</p><p>ผู้ชนะ = เหรียญ + มูลค่าแผงที่ถือ มากที่สุด</p>`;
+  $('#lrules').innerHTML=`<p>ทุกคนเริ่มเกมด้วย <b>${START} เหรียญ</b> หลังตอบการ์ดเสร็จ ถ้าช่องที่ยืนอยู่เป็นแผงร้านค้า ซื้อได้ด้วยเหรียญ (ร้านเล็ก ${BASE.R} · ร้านกลาง ${BASE.P} · ร้านใหญ่ ${BASE.M})</p><p>เพื่อนมาตกช่องของคุณ ต้องจ่ายค่าเช่า <b>ร้อยละ ${RENTP}</b> ของราคาแผง ซื้อต่อแผงคนอื่นได้ในราคาเพิ่มอีก <b>ร้อยละ ${UPP}</b> (ซื้อต่อได้ 2 ครั้ง)</p><p>การ์ดเหตุการณ์: ตอบถูกได้ <b>ทอยลูกเต๋าอีก 1 ครั้ง</b> ตอบผิดต้องจ่าย <b>${EFINE} เหรียญ</b></p><p>ผู้ชนะ = เหรียญ + มูลค่าแผงที่ถือ มากที่สุด</p>`;
 }
 function renderBoard(){
   const n=S.players.length,t=S.players[S.cur],col=TC[t.ci],cell=BD[t.pos-1],k=cell.deck,mine=t.id===me.id,ph=S.phase;
@@ -1288,7 +1296,7 @@ function renderBoard(){
   const key=t.pos+':'+t.id;
   if(key!==bgKey){bgKey=key;$('#cbg').innerHTML=`<div class="lay">${cell.scene?scenes[cell.scene]:''}</div>`}
   let say,anim='idle';
-  if(ph==='roll')say=mine?'ถึงตาเราแล้ว! ทอยลูกเต๋าเลย':'รอ '+esc(t.name)+' ทอยลูกเต๋า';
+  if(ph==='roll')say=S.bonus?(mine?'ตอบถูก! ได้ทอยอีกครั้ง':esc(t.name)+' ได้ทอยอีกครั้ง'):mine?'ถึงตาเราแล้ว! ทอยลูกเต๋าเลย':'รอ '+esc(t.name)+' ทอยลูกเต๋า';
   else if(ph==='rolling'){say='ลุ้นนนน…';anim='shake'}
   else if(ph==='moving'){say='ไปกันเลย!';anim='hop'}
   else if(ph==='ready')say='เตรียมตัวนะ! การ์ดกำลังมา';
@@ -1298,10 +1306,10 @@ function renderBoard(){
   const hint=ph==='roll'?(mine?'กดปุ่มหรือกด Space':esc(t.name)+' กำลังจะทอย'):ph==='moving'?'กำลังเดิน…':ph==='rolling'?'กำลังทอย…':'ถึงช่อง '+t.pos+' แล้ว';
   const left=`<div class="pn lf"><div class="who" style="background:${col}"><span>ตาของ ${esc(t.name)}${mine?' (คุณ)':''}<small>${CN[t.ci]} · ตาที่ ${t.turns+1}</small></span><span class="cbd">${coin}${t.coins}</span></div><div class="stg"><div class="bub" style="border-color:${col}">${say}</div><div class="chw"><div class="chr ${anim}">${TK[t.ci]}</div><div class="gnd"></div></div></div></div>`;
   const rollable=ph==='roll'&&mine;
-  const dz=`<div class="dz ${rollable?'rdy':''}"><div class="die" id="die">${pips(S.die||1)}</div><div class="dc"><button class="bt g" data-act="roll" ${rollable?'':'disabled'}>${rollable?'ทอยลูกเต๋า':ph==='roll'?'รอเพื่อนทอย':'ลูกเต๋า'}</button><div class="sm">${hint}</div></div></div>`;
+  const dz=`<div class="dz ${rollable?'rdy':''}"><div class="die" id="die">${pips(S.die||1)}</div><div class="dc"><button class="bt g" data-act="roll" ${rollable?'':'disabled'}>${rollable?(S.bonus?'ทอยอีกครั้ง':'ทอยลูกเต๋า'):ph==='roll'?'รอเพื่อนทอย':'ลูกเต๋า'}</button><div class="sm">${hint}</div></div></div>`;
   const loc=`<div class="loc" style="background:${DC[k]}"><b>${t.pos}</b>${ph==='moving'?'กำลังเดิน…':cell.title}<small>${DN[k]}</small></div>`;
   let h='';
-  if(ph==='roll')h=`<div class="sit">${mine?'ถึงตาของคุณ ทอยลูกเต๋าแล้วเดินตามแต้ม':esc(t.name)+' กำลังจะทอยลูกเต๋า'}</div>`;
+  if(ph==='roll')h=S.bonus?`<div class="gb c">โบนัสจากการ์ดเหตุการณ์</div><div class="sit">${mine?'คุณได้ทอยลูกเต๋าอีก 1 ครั้ง':esc(t.name)+' ได้ทอยลูกเต๋าอีก 1 ครั้ง'}</div>`:`<div class="sit">${mine?'ถึงตาของคุณ ทอยลูกเต๋าแล้วเดินตามแต้ม':esc(t.name)+' กำลังจะทอยลูกเต๋า'}</div>`;
   else if(ph==='rolling'||ph==='moving')h=`<div class="bign">${ph==='moving'?'เดิน '+S.die+' ช่อง':'กำลังทอย…'}</div>`;
   else if(ph==='ready')h=`<div class="sit">${cell.sit}</div><div class="rdyb"><span>การ์ด${DN[k]}จะเปิดใน</span><b id="rdn">3</b></div>`;
   else{
@@ -1373,7 +1381,7 @@ function renderQ(){
   const c=list[S.card],d=decks[c.deck],t=S.players[S.cur],mine=t.id===me.id,rev=S.phase==='reveal',res=S.res;
   const key=S.card+':'+S.cur+':'+S.players[S.cur].turns+':'+S.land;
   if(key!==qKey){qKey=key;sel=null;confirmed=false}
-  const reward=c.deck==='E'?`<div class="pill" style="background:${d.color}">${c.chip}</div>`:`<div class="cn">${coin}<span>+${c.coins}</span></div>`;
+  const reward=c.deck==='E'?`<div class="ev"><span class="y">${ic('check')}ถูก: ทอยอีก 1 ครั้ง</span><span class="n">${ic('cross')}ผิด: จ่าย ${EFINE} เหรียญ</span></div>`:`<div class="cn">${coin}<span>+${c.coins}</span></div>`;
   const opts=S.opts.map((o,i)=>{
     let cls='op';
     if(rev){cls+=i===res.correct?' good':(i===res.pick?' bad':' dim')}
@@ -1388,13 +1396,13 @@ function renderQ(){
   let rv='';
   if(rev){
     const dl=res.delta;
-    const dtxt=dl>0?'+'+dl+' เหรียญ':dl<0?'−'+Math.abs(dl)+' เหรียญ':'ไม่ได้เหรียญ';
+    const dtxt=res.bonus?'ได้ทอยลูกเต๋าอีก 1 ครั้ง':c.deck==='E'?(dl?'จ่าย '+(-dl)+' เหรียญ'+(-dl<EFINE?' (เท่าที่มี)':''):'ไม่มีเหรียญให้จ่าย'):dl>0?'+'+dl+' เหรียญ':'ไม่ได้เหรียญ';
     const title=res.timeout?'หมดเวลา!':res.ok?'ถูกต้อง!':'ยังไม่ถูกต้อง';
     const steps=c.steps.map((s,i)=>`<div class="st"><i style="background:${d.color}">${i+1}</i><span>${s.replace(/→/g,ic('arrow'))}</span></div>`).join('');
-    rv=`<div class="rv ${res.ok?'ok':'bad'}"><div class="bn2"><span class="bt1">${title}</span><span class="bt2">${esc(t.name)} ${dtxt}</span></div><div class="ra"><small>${c.deck==='E'?'ผลที่ได้':'คำตอบ'}</small><b>${c.ans}</b></div>${tch(res.ok?'เก่งมาก! มาดูวิธีคิดด้วยกันนะ':res.timeout?'หมดเวลาแล้ว ไม่เป็นไร มาดูวิธีคิดด้วยกัน':'ไม่เป็นไรนะ เก่งมากที่ได้ลองคิด! มาดูวิธีคิดด้วยกัน ข้อต่อไปทำได้แน่นอน',res.ok?'ok':'bad')}${steps}<div class="nx">${mine||role==='host'?'<button class="cfm sk" id="skp">ไปต่อ</button>':''}</div></div>`;
+    rv=`<div class="rv ${res.ok?'ok':'bad'}"><div class="bn2"><span class="bt1">${title}</span><span class="bt2">${esc(t.name)} ${dtxt}</span></div><div class="ra"><small>คำตอบ</small><b>${c.ans}</b></div>${tch(res.ok?'เก่งมาก! มาดูวิธีคิดด้วยกันนะ':res.timeout?'หมดเวลาแล้ว ไม่เป็นไร มาดูวิธีคิดด้วยกัน':'ไม่เป็นไรนะ เก่งมากที่ได้ลองคิด! มาดูวิธีคิดด้วยกัน ข้อต่อไปทำได้แน่นอน',res.ok?'ok':'bad')}${steps}<div class="nx">${mine||role==='host'?'<button class="cfm sk" id="skp">'+(res.bonus?'ไปทอยอีกครั้ง':'ไปต่อ')+'</button>':''}</div></div>`;
   }
   const fxNew=rev&&res.seq!==lastFx;
-  el.innerHTML=`<div class="qc ${rev?(res.ok?'ok':'bad'):''} ${fxNew?'fx':''}" style="--dc:${d.color};--dl:${d.light}"><div class="qh"><div class="pill" style="background:${d.color}">${d.name}</div><div class="num">${c.no}/${c.total}</div><div class="who2" style="background:${TC[t.ci]}">${esc(t.name)}${mine?' (คุณ)':''}</div><div class="sp"></div>${reward}</div>${S.note?`<div class="note">${esc(S.note)}</div>`:''}<div class="tbar ${rev?'rev':''}"><i id="tfill"></i><b id="tnum"></b></div><div class="qbody"><div class="qa"><div class="art3" style="border-color:${d.color}">${scenes[c.scene]}</div><div class="ttl2" style="color:${d.color}">${c.title}</div><div class="txt2">${c.text}</div></div><div class="qr">${rev?rv:`<div class="opts">${opts}</div>${foot}`}${rev?`<div class="opts opr">${opts}</div>`:''}</div></div></div>`;
+  el.innerHTML=`<div class="qc ${rev?(res.ok?'ok':'bad'):''} ${fxNew?'fx':''}" style="--dc:${d.color};--dl:${d.light}"><div class="qh"><div class="pill" style="background:${d.color}">${d.name}</div><div class="num">${c.no}/${c.total}</div><div class="who2" style="background:${TC[t.ci]}">${esc(t.name)}${mine?' (คุณ)':''}</div><div class="sp"></div>${reward}</div>${S.note?`<div class="note">${esc(S.note)}</div>`:''}<div class="tbar ${rev?'rev':''}"><i id="tfill"></i><b id="tnum"></b></div><div class="qbody"><div class="qa"><div class="art3" style="border-color:${d.color}">${scenes[c.scene]}</div><div class="ttl2" style="color:${d.color}">${c.title}</div><div class="txt2">${c.text}</div>${c.deck==='E'?'<div class="evn">เหรียญในโจทย์ใช้คิดคำตอบเท่านั้น ไม่ได้เพิ่มหรือหักจริง</div>':''}</div><div class="qr">${rev?rv:`<div class="opts">${opts}</div>${foot}`}${rev?`<div class="opts opr">${opts}</div>`:''}</div></div></div>`;
   el.classList.add('on');document.body.style.overflow='hidden';
   if(fxNew){
     lastFx=res.seq;
@@ -1630,7 +1638,7 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')){window.ad
 const GUIDE=[
 ['door','เตรียมห้อง',`เจ้าของห้องกด "สร้างห้องใหม่" แล้วส่งรหัส 5 ตัวให้เพื่อน เพื่อนใส่รหัสในช่อง "รหัสห้อง" แล้วกดเข้าร่วม เล่นได้สูงสุด ${MAXP} คน ทุกคนเลือกตัวละครของตัวเองได้ เจ้าของห้องเลื่อนเลือกเวลาเล่น ${MIN_T}–${MAX_T} นาที แล้วกดเริ่มเกม`],
 ['dice','ถึงตาใคร คนนั้นทอยลูกเต๋า','กดปุ่มทอยลูกเต๋า (หรือกด Space) แล้วตัวละครจะเดินตามแต้มบนกระดาน ผ่านช่องเริ่มต้นรับ +20 เหรียญ'],
-['cards','ตอบการ์ดโจทย์',`หยุดที่ช่องไหนจะได้การ์ดของช่องนั้น หลังนับถอยหลัง 3 วินาที การ์ดจะเปิด ให้เลือกคำตอบ ก ข ค ง แล้วกด "ยืนยันคำตอบ" ภายใน ${TM/60} นาที ตอบถูกได้เหรียญ ส่วนการ์ดเหตุการณ์อาจได้หรือเสียเหรียญตามโจทย์ ระบบเฉลยและแสดงวิธีคิดให้ทุกคนดู ${REVT} วินาที แล้วเล่นต่ออัตโนมัติ`],
+['cards','ตอบการ์ดโจทย์',`หยุดที่ช่องไหนจะได้การ์ดของช่องนั้น หลังนับถอยหลัง 3 วินาที การ์ดจะเปิด ให้เลือกคำตอบ ก ข ค ง แล้วกด "ยืนยันคำตอบ" ภายใน ${TM/60} นาที ตอบถูกได้เหรียญ ส่วนการ์ดเหตุการณ์ ตอบถูกได้ทอยลูกเต๋าอีก 1 ครั้ง ตอบผิดหรือหมดเวลาต้องจ่าย ${EFINE} เหรียญ (มีไม่พอจ่ายเท่าที่มี) ระบบเฉลยและแสดงวิธีคิดให้ทุกคนดู ${REVT} วินาที แล้วเล่นต่ออัตโนมัติ`],
 ['stall','ซื้อแผงร้านค้า',`ถ้าช่องที่หยุดเป็นแผงว่าง ซื้อได้ด้วยเหรียญ (ร้านเล็ก ${BASE.R} · กลาง ${BASE.P} · ใหญ่ ${BASE.M}) ทุกคนเริ่มเกมด้วย ${START} เหรียญ เพื่อนที่มาตกช่องของคุณต้องจ่ายค่าเช่า ร้อยละ ${RENTP} ของราคาแผง ใครอยากได้แผงที่มีเจ้าของแล้ว ซื้อต่อได้ในราคาเพิ่มอีกร้อยละ ${UPP} (ซื้อต่อได้ 2 ครั้ง) เงินเข้ากระเป๋าเจ้าของเดิม`],
 ['clock','หมดเวลา',"เมื่อครบเวลา ระบบจะต่อเวลาให้ทุกคนได้เล่นจำนวนตาเท่ากัน และแจ้งก่อนถึงตาสุดท้าย"],
 ['trophy','ใครชนะ','คนที่มี เหรียญ + มูลค่าแผงที่ถืออยู่ มากที่สุด เมื่อจบเกมจะมีหน้าสรุปผล แยกเป็น อันดับ ภาพรวมทั้งห้อง และจุดแข็งจุดอ่อนรายคน']
